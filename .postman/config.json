@@ -1,0 +1,37 @@
+{
+  "workspace": {
+    "id": "5dd4aff7-3537-4b77-85e7-55c11920c4a0"
+  },
+  "entities": {
+    "collections": [
+      "..\\postman\\collections\\Coupon voucher local test.postman_collection.json",
+      "..\\postman\\collections\\Redis Spring Boot.postman_collection.json",
+      "..\\postman\\collections\\Calendar Assistant.postman_collection.json",
+      "..\\postman\\collections\\sipstr admin.postman_collection.json",
+      "..\\postman\\collections\\EhCache Spring Boot.postman_collection.json",
+      "..\\postman\\collections\\Sipstr.postman_collection.json",
+      "..\\postman\\collections\\Instagram.postman_collection.json",
+      "..\\postman\\collections\\Google Sheet.postman_collection.json",
+      "..\\postman\\collections\\Finastra Dashboard.postman_collection.json",
+      "..\\postman\\collections\\splitwise.postman_collection.json",
+      "..\\postman\\collections\\customer-cancellation.postman_collection.json",
+      "..\\postman\\collections\\Hazelcast Spring Boot Application.postman_collection.json",
+      "..\\postman\\collections\\SipstrAutomation.postman_collection.json",
+      "..\\postman\\collections\\Splitwise Collections API - Complete Test Suite.postman_collection.json",
+      "..\\postman\\collections\\KAPS.postman_collection.json",
+      "..\\postman\\collections\\Juspay.postman_collection.json"
+    ],
+    "environments": [
+      "..\\postman\\environments\\Dev Copy.postman_environment.json",
+      "..\\postman\\environments\\KAPS Local.postman_environment.json",
+      "..\\postman\\environments\\KAPS Sandbox.postman_environment.json",
+      "..\\postman\\environments\\KAPS Prod.postman_environment.json",
+      "..\\postman\\environments\\Sipstr AWS.postman_environment.json",
+      "..\\postman\\environments\\Sipstr Local.postman_environment.json",
+      "..\\postman\\environments\\Splitwise Collections Environment.postman_environment.json"
+    ],
+    "specs": [],
+    "flows": [],
+    "globals": []
+  }
+}

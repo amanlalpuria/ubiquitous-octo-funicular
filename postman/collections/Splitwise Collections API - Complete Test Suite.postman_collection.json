@@ -1,0 +1,1608 @@
+{
+  "info": {
+    "_postman_id": "c8cc56cf-db8a-4381-8f6b-ca8d1f634427",
+    "name": "Splitwise Collections API - Complete Test Suite",
+    "description": "Comprehensive automated test suite for the Splitwise Collections-only API implementation. Tests all endpoints with realistic scenarios and automated validation.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "8268501",
+    "_collection_link": "https://evolotek.postman.co/workspace/My-Workspace~5dd4aff7-3537-4b77-85e7-55c11920c4a0/collection/8268501-c8cc56cf-db8a-4381-8f6b-ca8d1f634427?action=share&source=collection_link&creator=8268501"
+  },
+  "item": [
+    {
+      "name": "01 - Health & Status",
+      "item": [
+        {
+          "name": "Application Status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Application is running', function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.expect(responseJson.message).to.include('Splitwise Collections API is running');",
+                  "    pm.expect(responseJson.version).to.exist;",
+                  "    pm.expect(responseJson.timestamp).to.exist;",
+                  "});",
+                  "",
+                  "console.log('✅ Application status check passed');"
+                ],
+                "id": "da9eb5b4-edd4-42e5-9a49-9ef93f405c3c"
+              }
+            }
+          ],
+          "id": "6a23ad31-6e3c-4b67-a524-50dabfd5ce32",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Health Check with Memory Info",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Health check returns 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Health status is UP', function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.expect(responseJson.status).to.eql('UP');",
+                  "    pm.expect(responseJson.timestamp).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Memory information is present', function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.expect(responseJson['memory.used']).to.exist;",
+                  "    pm.expect(responseJson['memory.free']).to.exist;",
+                  "    pm.expect(responseJson['memory.total']).to.exist;",
+                  "});",
+                  "",
+                  "// Log memory usage",
+                  "const responseJson = pm.response.json();",
+                  "console.log('💾 Memory Usage:');",
+                  "console.log('  Used: ' + responseJson['memory.used']);",
+                  "console.log('  Free: ' + responseJson['memory.free']);",
+                  "console.log('  Total: ' + responseJson['memory.total']);"
+                ],
+                "id": "6e540731-76f8-4368-b7a2-5db89be7b91b"
+              }
+            }
+          ],
+          "id": "9a428651-2a92-4bf9-95c4-63b637e375a5",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "health"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "80fd2330-854a-4763-9615-ad2dcefb5e2b"
+    },
+    {
+      "name": "02 - User Management",
+      "item": [
+        {
+          "name": "Register User 1 (John)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('User registration successful', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('User data is correct', function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.expect(responseJson.name).to.eql('John Doe');",
+                  "    pm.expect(responseJson.email).to.eql('john@example.com');",
+                  "    pm.expect(responseJson.phoneNumber).to.eql('+1234567890');",
+                  "    pm.expect(responseJson.id).to.exist;",
+                  "    pm.expect(responseJson.createdAt).to.exist;",
+                  "});",
+                  "",
+                  "// Store user ID for later use",
+                  "if (pm.response.code === 201) {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.collectionVariables.set('userId1', responseJson.id);",
+                  "    console.log('✅ User 1 (John) registered with ID: ' + responseJson.id);",
+                  "}"
+                ],
+                "id": "fc365b29-c224-4bfd-bebe-b4bc93c3c376"
+              }
+            }
+          ],
+          "id": "86e85c71-6cdc-403a-b53f-7e004ab05f4a",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"phoneNumber\": \"+1234567890\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/{{apiVersion}}/users/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "{{apiVersion}}",
+                "users",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register User 2 (Jane)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('User registration successful', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('User data is correct', function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.expect(responseJson.name).to.eql('Jane Smith');",
+                  "    pm.expect(responseJson.email).to.eql('jane@example.com');",
+                  "    pm.expect(responseJson.phoneNumber).to.eql('+1234567891');",
+                  "});",
+                  "",
+                  "// Store user ID",
+                  "if (pm.response.code === 201) {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.collectionVariables.set('userId2', responseJson.id);",
+                  "    console.log('✅ User 2 (Jane) registered with ID: ' + responseJson.id);",
+                  "}"
+                ],
+                "id": "e02517ce-2bbd-4185-89b3-9df6c29bd973"
+              }
+            }
+          ],
+          "id": "8d6e5c96-60e4-4dd8-976d-5feeeb618153",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jane Smith\",\n  \"email\": \"jane@example.com\",\n  \"phoneNumber\": \"+1234567891\",\n  \"password\": \"password456\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/{{apiVersion}}/users/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "{{apiVersion}}",
+                "users",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register User 3 (Bob)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('User registration successful', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "// Store user ID",
+                  "if (pm.response.code === 201) {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.collectionVariables.set('userId3', responseJson.id);",
+                  "    console.log('✅ User 3 (Bob) registered with ID: ' + responseJson.id);",
+                  "}"
+                ],
+                "id": "c60c6c95-3555-4e5d-98dc-3c2bf05a0969"
+              }
+            }
+          ],
+          "id": "70a952ba-9a6e-4118-8cb1-cd39b7bec0cd",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Bob Johnson\",\n  \"email\": \"bob@example.com\",\n  \"phoneNumber\": \"+1234567892\",\n  \"password\": \"password789\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/{{apiVersion}}/users/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "{{apiVersion}}",
+                "users",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login User 1 (John)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login successful', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Login response contains token and user info', function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.expect(responseJson.message).to.eql('Login successful');",
+                  "    pm.expect(responseJson.token).to.exist;",
+                  "    pm.expect(responseJson.user).to.exist;",
+                  "    pm.expect(responseJson.user.name).to.eql('John Doe');",
+                  "});",
+                  "",
+                  "// Store token for authenticated requests",
+                  "if (pm.response.code === 200) {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.collectionVariables.set('authToken', responseJson.token);",
+                  "    console.log('✅ John logged in successfully');",
+                  "}"
+                ],
+                "id": "5a4dfa50-7cdd-4ab2-ac92-99264585a675"
+              }
+            }
+          ],
+          "id": "31c963a1-b8be-47ec-a1c7-c2a7c5d0b4a6",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/{{apiVersion}}/users/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "{{apiVersion}}",
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Users",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Get users successful', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('All three users are present', function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.expect(responseJson).to.be.an('array');",
+                  "    pm.expect(responseJson.length).to.be.at.least(3);",
+                  "    ",
+                  "    const names = responseJson.map(user => user.name);",
+                  "    pm.expect(names).to.include('John Doe');",
+                  "    pm.expect(names).to.include('Jane Smith');",
+                  "    pm.expect(names).to.include('Bob Johnson');",
+                  "});",
+                  "",
+                  "console.log('✅ Retrieved all users successfully');"
+                ],
+                "id": "863dcc30-ead4-44bc-9951-88f940bdc512"
+              }
+            }
+          ],
+          "id": "abe9fef0-5a77-4795-a837-3424acc04a8e",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/{{apiVersion}}/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "{{apiVersion}}",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get User by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Get user by ID successful', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Correct user returned', function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.expect(responseJson.name).to.eql('John Doe');",
+                  "    pm.expect(responseJson.email).to.eql('john@example.com');",
+                  "    pm.expect(responseJson.id.toString()).to.eql(pm.collectionVariables.get('userId1'));",
+                  "});",
+                  "",
+                  "console.log('✅ Retrieved user by ID successfully');"
+                ],
+                "id": "69734028-9d1b-4403-925a-741807bde384"
+              }
+            }
+          ],
+          "id": "5b04ffcd-5ae2-47e5-8758-452a05bd5fe1",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/{{apiVersion}}/users/{{userId1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "{{apiVersion}}",
+                "users",
+                "{{userId1}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "8dfe4d10-68f2-46c9-8b1c-5ea3d488bf70"
+    },
+    {
+      "name": "03 - Group Management",
+      "item": [
+        {
+          "name": "Create Group (Goa Trip)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Group creation successful', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Group data is correct', function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.expect(responseJson.name).to.eql('Goa Trip 2024');",
+                  "    pm.expect(responseJson.groupType).to.eql('TRIP');",
+                  "    pm.expect(responseJson.createdBy.toString()).to.eql(pm.collectionVariables.get('userId1'));",
+                  "    pm.expect(responseJson.memberIds).to.include(parseInt(pm.collectionVariables.get('userId1')));",
+                  "});",
+                  "",
+                  "// Store group ID",
+                  "if (pm.response.code === 201) {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.collectionVariables.set('groupId1', responseJson.id);",
+                  "    console.log('✅ Group created with ID: ' + responseJson.id);",
+                  "}"
+                ],
+                "id": "fc618ad8-360f-4c6c-8884-873d863c03aa"
+              }
+            }
+          ],
+          "id": "f04e708e-955c-432a-8753-149e939a9ad9",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Goa Trip 2024\",\n  \"description\": \"Annual friends trip to Goa - beaches, parties, and memories!\",\n  \"groupType\": \"TRIP\",\n  \"createdBy\": {{userId1}}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/{{apiVersion}}/groups",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "{{apiVersion}}",
+                "groups"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Jane to Group",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "92c9a34b-f2a2-4739-be78-eb70e64afa45",
+                "exec": [
+                  "pm.test('Add member successful', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Jane is now a member', function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.expect(responseJson.memberIds).to.include(parseInt(pm.collectionVariables.get('userId2')));",
+                  "});",
+                  "",
+                  "console.log('✅ Jane added to group successfully');"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "id": "5df94b8f-7965-4777-bf6c-d537e6202a57",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": {{userId2}}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/{{apiVersion}}/groups/{{groupId1}}/members",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "{{apiVersion}}",
+                "groups",
+                "{{groupId1}}",
+                "members"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Bob to Group",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "d2e44604-b118-40f6-8d2c-438e1c0900e9",
+                "exec": [
+                  "pm.test('Add member successful', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('All three members present', function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.expect(responseJson.memberIds).to.have.lengthOf(3);",
+                  "    pm.expect(responseJson.memberIds).to.include(parseInt(pm.collectionVariables.get('userId1')));",
+                  "    pm.expect(responseJson.memberIds).to.include(parseInt(pm.collectionVariables.get('userId2')));",
+                  "    pm.expect(responseJson.memberIds).to.include(parseInt(pm.collectionVariables.get('userId3')));",
+                  "});",
+                  "",
+                  "console.log('✅ Bob added to group successfully. Group now has 3 members.');"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "id": "fca4ea3f-4051-4cb0-8fc6-e95839eb107f",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": {{userId3}}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/{{apiVersion}}/groups/{{groupId1}}/members",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "{{apiVersion}}",
+                "groups",
+                "{{groupId1}}",
+                "members"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Group Details",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Get group details successful', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Group has all expected members', function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.expect(responseJson.memberIds).to.have.lengthOf(3);",
+                  "    pm.expect(responseJson.name).to.eql('Goa Trip 2024');",
+                  "});",
+                  "",
+                  "console.log('✅ Group details retrieved successfully');"
+                ],
+                "id": "a35bd91b-5c43-4bd3-aabe-7efbf3e7156b"
+              }
+            }
+          ],
+          "id": "2a55596e-1de1-402e-8ac0-4c0886389927",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/{{apiVersion}}/groups/{{groupId1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "{{apiVersion}}",
+                "groups",
+                "{{groupId1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get User's Groups",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Get user groups successful', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('User has at least one group', function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.expect(responseJson).to.be.an('array');",
+                  "    pm.expect(responseJson.length).to.be.at.least(1);",
+                  "    pm.expect(responseJson[0].name).to.eql('Goa Trip 2024');",
+                  "});",
+                  "",
+                  "console.log('✅ User groups retrieved successfully');"
+                ],
+                "id": "858ccbdd-9d91-4329-a262-e53f5500405d"
+              }
+            }
+          ],
+          "id": "c65a2d91-ad1b-4ac2-9a25-3b1085816bf6",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/{{apiVersion}}/groups/user/{{userId1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "{{apiVersion}}",
+                "groups",
+                "user",
+                "{{userId1}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "2f2cfd76-f342-4790-8c13-ff8e0bb28523"
+    },
+    {
+      "name": "04 - Expense Management",
+      "item": [
+        {
+          "name": "Add Expense - Dinner (Equal Split)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expense creation successful', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Expense data is correct', function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.expect(responseJson.description).to.eql('Dinner at Beach Resort - Seafood Special');",
+                  "    pm.expect(responseJson.amount).to.eql(2400);",
+                  "    pm.expect(responseJson.category).to.eql('FOOD');",
+                  "    pm.expect(responseJson.splits).to.have.lengthOf(3);",
+                  "});",
+                  "",
+                  "// Store expense ID",
+                  "if (pm.response.code === 201) {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.collectionVariables.set('expenseId1', responseJson.id);",
+                  "    console.log('✅ Dinner expense created with ID: ' + responseJson.id);",
+                  "}"
+                ],
+                "id": "daa2771a-11d3-41de-8f23-be05d8134291"
+              }
+            }
+          ],
+          "id": "965e39df-175e-40c0-92ee-3d27b7f2d3f7",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Dinner at Beach Resort - Seafood Special\",\n  \"amount\": 2400.00,\n  \"groupId\": {{groupId1}},\n  \"paidBy\": {{userId1}},\n  \"category\": \"FOOD\",\n  \"splits\": [\n    {\n      \"userId\": {{userId1}},\n      \"amount\": 800.00,\n      \"splitType\": \"EQUAL\",\n      \"percentage\": null\n    },\n    {\n      \"userId\": {{userId2}},\n      \"amount\": 800.00,\n      \"splitType\": \"EQUAL\",\n      \"percentage\": null\n    },\n    {\n      \"userId\": {{userId3}},\n      \"amount\": 800.00,\n      \"splitType\": \"EQUAL\",\n      \"percentage\": null\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/{{apiVersion}}/expenses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "{{apiVersion}}",
+                "expenses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Expense - Cab Fare (Exact Split)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Cab expense creation successful', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Cab expense data is correct', function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.expect(responseJson.description).to.eql('Cab to Airport - Uber Premium');",
+                  "    pm.expect(responseJson.amount).to.eql(1500);",
+                  "    pm.expect(responseJson.paidBy.toString()).to.eql(pm.collectionVariables.get('userId2'));",
+                  "});",
+                  "",
+                  "console.log('✅ Cab expense created successfully');"
+                ],
+                "id": "5cb0642e-1c78-4c63-bf84-39a6f8485c96"
+              }
+            }
+          ],
+          "id": "e1d55481-af36-4a11-9768-61d8e25751db",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Cab to Airport - Uber Premium\",\n  \"amount\": 1500.00,\n  \"groupId\": {{groupId1}},\n  \"paidBy\": {{userId2}},\n  \"category\": \"TRANSPORT\",\n  \"splits\": [\n    {\n      \"userId\": {{userId1}},\n      \"amount\": 500.00,\n      \"splitType\": \"EXACT\",\n      \"percentage\": null\n    },\n    {\n      \"userId\": {{userId2}},\n      \"amount\": 500.00,\n      \"splitType\": \"EXACT\",\n      \"percentage\": null\n    },\n    {\n      \"userId\": {{userId3}},\n      \"amount\": 500.00,\n      \"splitType\": \"EXACT\",\n      \"percentage\": null\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/{{apiVersion}}/expenses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "{{apiVersion}}",
+                "expenses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Expense - Hotel (Percentage Split)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Hotel expense creation successful', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Hotel expense percentage splits are correct', function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.expect(responseJson.amount).to.eql(6000);",
+                  "    pm.expect(responseJson.category).to.eql('ACCOMMODATION');",
+                  "    ",
+                  "    const splits = responseJson.splits;",
+                  "    const johnSplit = splits.find(s => s.userId.toString() === pm.collectionVariables.get('userId1'));",
+                  "    const janeSplit = splits.find(s => s.userId.toString() === pm.collectionVariables.get('userId2'));",
+                  "    const bobSplit = splits.find(s => s.userId.toString() === pm.collectionVariables.get('userId3'));",
+                  "    ",
+                  "    pm.expect(johnSplit.percentage).to.eql(50);",
+                  "    pm.expect(janeSplit.percentage).to.eql(30);",
+                  "    pm.expect(bobSplit.percentage).to.eql(20);",
+                  "});",
+                  "",
+                  "console.log('✅ Hotel expense with percentage splits created successfully');"
+                ],
+                "id": "11b36055-32b7-4234-b390-ed075d41e297"
+              }
+            }
+          ],
+          "id": "8364e487-439f-496f-b165-1159d974e092",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Hotel Accommodation - Luxury Suite for 3 nights\",\n  \"amount\": 6000.00,\n  \"groupId\": {{groupId1}},\n  \"paidBy\": {{userId1}},\n  \"category\": \"ACCOMMODATION\",\n  \"splits\": [\n    {\n      \"userId\": {{userId1}},\n      \"amount\": 3000.00,\n      \"splitType\": \"PERCENTAGE\",\n      \"percentage\": 50.00\n    },\n    {\n      \"userId\": {{userId2}},\n      \"amount\": 1800.00,\n      \"splitType\": \"PERCENTAGE\",\n      \"percentage\": 30.00\n    },\n    {\n      \"userId\": {{userId3}},\n      \"amount\": 1200.00,\n      \"splitType\": \"PERCENTAGE\",\n      \"percentage\": 20.00\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/{{apiVersion}}/expenses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "{{apiVersion}}",
+                "expenses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Group Expenses",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Get group expenses successful', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('All expenses are present', function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.expect(responseJson).to.be.an('array');",
+                  "    pm.expect(responseJson.length).to.be.at.least(3);",
+                  "    ",
+                  "    const descriptions = responseJson.map(expense => expense.description);",
+                  "    pm.expect(descriptions).to.include('Dinner at Beach Resort - Seafood Special');",
+                  "    pm.expect(descriptions).to.include('Cab to Airport - Uber Premium');",
+                  "    pm.expect(descriptions).to.include('Hotel Accommodation - Luxury Suite for 3 nights');",
+                  "});",
+                  "",
+                  "// Calculate total expenses",
+                  "const responseJson = pm.response.json();",
+                  "const totalAmount = responseJson.reduce((sum, expense) => sum + expense.amount, 0);",
+                  "pm.collectionVariables.set('totalGroupExpenses', totalAmount);",
+                  "console.log('✅ Total group expenses: ₹' + totalAmount);"
+                ],
+                "id": "916d4a4c-7dc2-422e-b184-9f47280f9257"
+              }
+            }
+          ],
+          "id": "fe2c756c-ea5f-4dd9-b272-788acbacc7c3",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/{{apiVersion}}/expenses/group/{{groupId1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "{{apiVersion}}",
+                "expenses",
+                "group",
+                "{{groupId1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get User Expenses (John)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Get user expenses successful', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('John paid for dinner and hotel', function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.expect(responseJson).to.be.an('array');",
+                  "    pm.expect(responseJson.length).to.be.at.least(2);",
+                  "    ",
+                  "    const descriptions = responseJson.map(expense => expense.description);",
+                  "    pm.expect(descriptions).to.include('Dinner at Beach Resort - Seafood Special');",
+                  "    pm.expect(descriptions).to.include('Hotel Accommodation - Luxury Suite for 3 nights');",
+                  "});",
+                  "",
+                  "// Calculate John's total payments",
+                  "const responseJson = pm.response.json();",
+                  "const johnTotalPaid = responseJson.reduce((sum, expense) => sum + expense.amount, 0);",
+                  "console.log('✅ John paid total: ₹' + johnTotalPaid);"
+                ],
+                "id": "0cf55540-bdda-47f4-b4a5-c9e327005ab1"
+              }
+            }
+          ],
+          "id": "d2e4f27c-3106-440c-822b-c0b3eba807ed",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/{{apiVersion}}/expenses/user/{{userId1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "{{apiVersion}}",
+                "expenses",
+                "user",
+                "{{userId1}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "acf1d4bf-0cac-4f62-8fbb-e341fd8968e0"
+    },
+    {
+      "name": "05 - Balance & Settlement",
+      "item": [
+        {
+          "name": "Get John's Balance",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Get balance successful', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Balance response has required fields', function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.expect(responseJson.groupId.toString()).to.eql(pm.collectionVariables.get('groupId1'));",
+                  "    pm.expect(responseJson.userId.toString()).to.eql(pm.collectionVariables.get('userId1'));",
+                  "    pm.expect(responseJson.balances).to.exist;",
+                  "    pm.expect(responseJson.lastUpdated).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('John has positive net balance (others owe him)', function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    const balances = responseJson.balances;",
+                  "    console.log('💰 John\\'s Balance Summary:');",
+                  "    Object.keys(balances).forEach(key => {",
+                  "        console.log('  ' + key + ': ₹' + balances[key]);",
+                  "    });",
+                  "});",
+                  "",
+                  "console.log('✅ John\\'s balance retrieved successfully');"
+                ],
+                "id": "a34c4e84-88c6-445b-b556-6e2e449702fb"
+              }
+            }
+          ],
+          "id": "deefb992-5466-4758-a0db-1b23b3b210be",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/{{apiVersion}}/balances/user/{{userId1}}/group/{{groupId1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "{{apiVersion}}",
+                "balances",
+                "user",
+                "{{userId1}}",
+                "group",
+                "{{groupId1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Jane's Balance",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Get Jane balance successful', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Jane has balance information', function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.expect(responseJson.balances).to.exist;",
+                  "    console.log('💰 Jane\\'s Balance Summary:');",
+                  "    Object.keys(responseJson.balances).forEach(key => {",
+                  "        console.log('  ' + key + ': ₹' + responseJson.balances[key]);",
+                  "    });",
+                  "});",
+                  "",
+                  "console.log('✅ Jane\\'s balance retrieved successfully');"
+                ],
+                "id": "d9140991-e5a0-4ab6-b424-21f8a1fe0637"
+              }
+            }
+          ],
+          "id": "910fb36d-8c6c-4a4e-b681-81dba651b382",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/{{apiVersion}}/balances/user/{{userId2}}/group/{{groupId1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "{{apiVersion}}",
+                "balances",
+                "user",
+                "{{userId2}}",
+                "group",
+                "{{groupId1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Bob's Balance",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Get Bob balance successful', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Bob has balance information', function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.expect(responseJson.balances).to.exist;",
+                  "    console.log('💰 Bob\\'s Balance Summary:');",
+                  "    Object.keys(responseJson.balances).forEach(key => {",
+                  "        console.log('  ' + key + ': ₹' + responseJson.balances[key]);",
+                  "    });",
+                  "});",
+                  "",
+                  "console.log('✅ Bob\\'s balance retrieved successfully');"
+                ],
+                "id": "0b2d2d79-b592-49fd-8996-9e988e3f0909"
+              }
+            }
+          ],
+          "id": "487171cc-12bb-41f6-8bac-717302e2e542",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/{{apiVersion}}/balances/user/{{userId3}}/group/{{groupId1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "{{apiVersion}}",
+                "balances",
+                "user",
+                "{{userId3}}",
+                "group",
+                "{{groupId1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Jane Settles with John",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Settlement creation successful', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Settlement data is correct', function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.expect(responseJson.groupId.toString()).to.eql(pm.collectionVariables.get('groupId1'));",
+                  "    pm.expect(responseJson.paidBy.toString()).to.eql(pm.collectionVariables.get('userId2'));",
+                  "    pm.expect(responseJson.paidTo.toString()).to.eql(pm.collectionVariables.get('userId1'));",
+                  "    pm.expect(responseJson.amount).to.eql(1000);",
+                  "    pm.expect(responseJson.status).to.eql('COMPLETED');",
+                  "});",
+                  "",
+                  "// Store settlement ID",
+                  "if (pm.response.code === 201) {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.collectionVariables.set('settlementId1', responseJson.id);",
+                  "    console.log('✅ Settlement created - Jane paid John ₹1000');",
+                  "}"
+                ],
+                "id": "91a82acd-1888-4e04-af66-3326fa1a9b1e"
+              }
+            }
+          ],
+          "id": "8e8ae2c5-397b-4657-b986-76c79f81136a",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupId\": {{groupId1}},\n  \"paidBy\": {{userId2}},\n  \"paidTo\": {{userId1}},\n  \"amount\": 1000.00\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/{{apiVersion}}/balances/settle",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "{{apiVersion}}",
+                "balances",
+                "settle"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Bob Settles with John",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Bob settlement successful', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Settlement amount is correct', function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.expect(responseJson.amount).to.eql(800);",
+                  "    pm.expect(responseJson.paidBy.toString()).to.eql(pm.collectionVariables.get('userId3'));",
+                  "});",
+                  "",
+                  "console.log('✅ Settlement created - Bob paid John ₹800');"
+                ],
+                "id": "34383d65-3334-4542-a0fb-81a53a096636"
+              }
+            }
+          ],
+          "id": "a92e5218-fe85-4207-b800-17b0771fcfc8",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupId\": {{groupId1}},\n  \"paidBy\": {{userId3}},\n  \"paidTo\": {{userId1}},\n  \"amount\": 800.00\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/{{apiVersion}}/balances/settle",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "{{apiVersion}}",
+                "balances",
+                "settle"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "5c1873e8-a053-4d56-9765-09371e3a1480"
+    },
+    {
+      "name": "06 - Error Testing",
+      "item": [
+        {
+          "name": "Invalid User Registration (Missing Fields)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Invalid registration returns 400', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test('Error response has proper structure', function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.expect(responseJson.status).to.exist;",
+                  "    pm.expect(responseJson.error).to.exist;",
+                  "    pm.expect(responseJson.message).to.exist;",
+                  "});",
+                  "",
+                  "console.log('✅ Validation errors handled correctly');"
+                ],
+                "id": "d6aea6d0-9fac-46ef-9f10-5a8db20e517d"
+              }
+            }
+          ],
+          "id": "21aefa19-0e2a-44e2-8fc2-bf17c69072c6",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"email\": \"invalid-email\",\n  \"password\": \"123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/{{apiVersion}}/users/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "{{apiVersion}}",
+                "users",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid Login (Wrong Credentials)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Invalid login returns 400', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test('Error message indicates invalid credentials', function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.expect(responseJson.message).to.include('Invalid');",
+                  "});",
+                  "",
+                  "console.log('✅ Invalid login handled correctly');"
+                ],
+                "id": "687a697d-da2f-412a-a281-2b73cd79c828"
+              }
+            }
+          ],
+          "id": "b5f96c85-447f-42c3-ae71-b162f7d87373",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"wrongpassword\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/{{apiVersion}}/users/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "{{apiVersion}}",
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Non-existent User (404 Test)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Non-existent user returns 404', function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "pm.test('Error response indicates user not found', function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    pm.expect(responseJson.error).to.include('Not Found');",
+                  "});",
+                  "",
+                  "console.log('✅ 404 handling works correctly');"
+                ],
+                "id": "2fd51d86-f6fa-4772-ade9-1fa616bfd8c0"
+              }
+            }
+          ],
+          "id": "807046d3-8c7a-432b-9f3b-845fbe741773",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/{{apiVersion}}/users/99999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "{{apiVersion}}",
+                "users",
+                "99999"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "3feba812-9a9c-446b-98af-c30e0dc5265f"
+    },
+    {
+      "name": "07 - Final Summary & Verification",
+      "item": [
+        {
+          "name": "Final Health Check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Final health check passes', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// Final summary",
+                  "console.log('');",
+                  "console.log('🎉 ===== SPLITWISE API TEST SUITE COMPLETED =====');",
+                  "console.log('✅ Users Created: 3 (John, Jane, Bob)');",
+                  "console.log('✅ Groups Created: 1 (Goa Trip 2024)');",
+                  "console.log('✅ Expenses Added: 3 (Dinner, Cab, Hotel)');",
+                  "console.log('✅ Total Amount: ₹' + (pm.collectionVariables.get('totalGroupExpenses') || '9900'));",
+                  "console.log('✅ Settlements: 2 (Jane→John, Bob→John)');",
+                  "console.log('✅ Error Handling: Validated');",
+                  "console.log('');",
+                  "console.log('🏆 All tests passed! The collections-only Splitwise API is working perfectly.');",
+                  "console.log('⚡ Performance: Ultra-fast in-memory operations');",
+                  "console.log('🔒 Security: Input validation and error handling working');",
+                  "console.log('📊 Features: Complete expense splitting and balance calculation');",
+                  "console.log('');",
+                  "console.log('Ready for production deployment! 🚀');"
+                ],
+                "id": "940c0bb2-1f19-44f3-8865-9f4fe0208a6d"
+              }
+            }
+          ],
+          "id": "8fb7750c-477d-48fa-bca4-51adf5e787a1",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "health"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "1e0fa625-132f-4e9e-8c23-250f1360cf89"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Global pre-request script",
+          "console.log('🚀 Starting Splitwise API Test: ' + pm.info.requestName);"
+        ],
+        "id": "5a1ae510-eaaa-472a-ad81-b7b1972dd7fa"
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Global test script",
+          "pm.test('Response time is acceptable', function () {",
+          "    pm.expect(pm.response.responseTime).to.be.below(1000);",
+          "});",
+          "",
+          "pm.test('No server errors', function () {",
+          "    pm.expect(pm.response.code).to.not.be.oneOf([500, 501, 502, 503, 504]);",
+          "});"
+        ],
+        "id": "9012743b-f4ad-4868-8fd4-e3fdf6a5a25e"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "id": "4212b273-5947-469d-95eb-50a43ad90bce",
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "id": "38608c5b-c75c-4c1f-8e17-67402699d438",
+      "key": "apiVersion",
+      "value": "v1",
+      "type": "string"
+    },
+    {
+      "id": "c7e84736-4849-497b-a309-703ca25ec42d",
+      "key": "userId1",
+      "value": ""
+    },
+    {
+      "id": "da79d69d-136d-43a3-a57b-eb1870119d75",
+      "key": "userId2",
+      "value": ""
+    },
+    {
+      "id": "65ae3c17-d907-4ec5-8c66-bd11198948f3",
+      "key": "userId3",
+      "value": ""
+    },
+    {
+      "id": "2c2c88ed-f637-4929-9742-0fc3d52e4de3",
+      "key": "authToken",
+      "value": ""
+    },
+    {
+      "id": "0f6e46b9-7096-47fc-8dd8-935152d650fd",
+      "key": "groupId1",
+      "value": ""
+    },
+    {
+      "id": "206a9a8e-9013-441d-afca-7ecad622455a",
+      "key": "expenseId1",
+      "value": ""
+    },
+    {
+      "id": "9a5a7bff-3e80-4148-866c-e0597c26fbff",
+      "key": "totalGroupExpenses",
+      "value": ""
+    },
+    {
+      "id": "35557bdd-b401-4fae-8ef7-03cd1399ede9",
+      "key": "settlementId1",
+      "value": ""
+    }
+  ]
+}

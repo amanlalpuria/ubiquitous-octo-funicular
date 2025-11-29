@@ -1,0 +1,114 @@
+{
+  "info": {
+    "_postman_id": "62bdbae5-9918-4dac-bc0c-9ee9ee0d035a",
+    "name": "EhCache Spring Boot",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "8268501",
+    "_collection_link": "https://evolotek.postman.co/workspace/My-Workspace~5dd4aff7-3537-4b77-85e7-55c11920c4a0/collection/8268501-62bdbae5-9918-4dac-bc0c-9ee9ee0d035a?action=share&source=collection_link&creator=8268501"
+  },
+  "item": [
+    {
+      "name": "Get Data",
+      "id": "32f2c27a-bf53-4aae-a9b7-95e95cd99486",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "localhost:9089/item/2",
+          "host": [
+            "localhost"
+          ],
+          "port": "9089",
+          "path": [
+            "item",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Cache",
+      "id": "0ca168b6-ac56-4ff4-910c-d798eadf8c90",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "localhost:9089/delete/1",
+          "host": [
+            "localhost"
+          ],
+          "port": "9089",
+          "path": [
+            "delete",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Item",
+      "id": "c52e94b4-35ea-4c06-9714-2c9445b62a2e",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\":1,\"name\":\"Nokia\",\"category\":\"Mobile\"}"
+        },
+        "url": {
+          "raw": "localhost:9089/updateItem",
+          "host": [
+            "localhost"
+          ],
+          "port": "9089",
+          "path": [
+            "updateItem"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete All ",
+      "id": "87a62a5c-1e5f-4dce-a19d-dfd33ad73eb0",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "localhost:9089/deleteall",
+          "host": [
+            "localhost"
+          ],
+          "port": "9089",
+          "path": [
+            "deleteall"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

@@ -1,0 +1,1315 @@
+{
+  "info": {
+    "_postman_id": "58d1279f-7db1-4b1e-990a-7bc2ae630ff5",
+    "name": "sipstr admin",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "8268501",
+    "_collection_link": "https://evolotek.postman.co/workspace/My-Workspace~5dd4aff7-3537-4b77-85e7-55c11920c4a0/collection/8268501-58d1279f-7db1-4b1e-990a-7bc2ae630ff5?action=share&source=collection_link&creator=8268501"
+  },
+  "item": [
+    {
+      "name": "Roles Copy",
+      "item": [
+        {
+          "name": "Get Permissions",
+          "id": "5f3b496d-0b24-471a-bb68-f38e6e224646",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{ADMIN_AUTH_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "http://{{HOST}}/roles/permissions",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "roles",
+                "permissions"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/roles/permissions' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJhY2NvdW50U3RhdHVzIjoiQUNUSVZFIiwicm9sZSI6IlNVUEVSX0FETUlOIiwibW9iaWxlTnVtYmVyIjoiMDAwMDAwMDAwOCIsInV1aWQiOiJlZTBkNjEzZi1mZDM0LTQxOTUtOWM0Ni1mNDEzMTI2Y2Y2OGMiLCJlbWFpbCI6ImRldm9wc0Bldm9sb3Rlay5haSIsInN1YiI6ImRldm9wc0Bldm9sb3Rlay5haSIsImlhdCI6MTc0NjcxNzI5NCwiZXhwIjoxNzQ2NzIwODk0fQ.CKgATSxQhxd18JxT2BkQj3B_yKb7c7G2y_AJYw6ND88'"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Roles",
+          "id": "aeb05741-9735-46d8-8524-e1e1fdcd42c4",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{ADMIN_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://{{HOST}}/roles",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "roles"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/roles' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Roles By ID",
+          "id": "1b067876-1d6b-4fd3-8361-64daaa6ee403",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{ADMIN_AUTH_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "http://{{HOST}}/roles/1",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "roles",
+                "1"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/roles/1' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJhY2NvdW50U3RhdHVzIjoiQUNUSVZFIiwicm9sZSI6IlNVUEVSX0FETUlOIiwibW9iaWxlTnVtYmVyIjoiMDAwMDAwMDAwOCIsInV1aWQiOiJlZTBkNjEzZi1mZDM0LTQxOTUtOWM0Ni1mNDEzMTI2Y2Y2OGMiLCJlbWFpbCI6ImRldm9wc0Bldm9sb3Rlay5haSIsInN1YiI6ImRldm9wc0Bldm9sb3Rlay5haSIsImlhdCI6MTc0NjcxMjQ5OCwiZXhwIjoxNzQ2NzE2MDk4fQ.Tj8TKISO-fPpEL8-aZCbJXRrLybaIkLRIsyMglV5QuM'"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Role by ID",
+          "id": "54828471-80e5-4b9c-a8e6-23b87d267c33",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{ADMIN_AUTH_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "http://{{HOST}}/roles/1",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "roles",
+                "1"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'http://localhost:8080/roles/1' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJhY2NvdW50U3RhdHVzIjoiQUNUSVZFIiwicm9sZSI6IlNVUEVSX0FETUlOIiwibW9iaWxlTnVtYmVyIjoiMDAwMDAwMDAwOCIsInV1aWQiOiJlZTBkNjEzZi1mZDM0LTQxOTUtOWM0Ni1mNDEzMTI2Y2Y2OGMiLCJlbWFpbCI6ImRldm9wc0Bldm9sb3Rlay5haSIsInN1YiI6ImRldm9wc0Bldm9sb3Rlay5haSIsImlhdCI6MTc0NjcxMjQ5OCwiZXhwIjoxNzQ2NzE2MDk4fQ.Tj8TKISO-fPpEL8-aZCbJXRrLybaIkLRIsyMglV5QuM'"
+          },
+          "response": []
+        },
+        {
+          "name": "Add New Role",
+          "id": "51d1e4e1-a5d9-4ef4-a337-b7c9a9d052bc",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{ADMIN_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"CUSTOMER\",\r\n  \"description\": \"Customer with basic access\",\r\n  \"permissions\": [\r\n    \"CAN_BROWSE_PRODUCTS\"\r\n  ],\r\n  \"isActive\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://{{HOST}}/roles",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "roles"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/roles' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"name\": \"CUSTOMER\",\r\n  \"description\": \"Customer with basic access\",\r\n  \"permissions\": [\r\n    \"CAN_BROWSE_PRODUCTS\"\r\n  ],\r\n  \"isActive\": true\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "Add Permission to Role",
+          "id": "07c427e3-5fb4-4039-bf81-ad7d8ae2d8b5",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{ADMIN_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"permissions\": [\r\n    \"CAN_MANAGE_PROFILE\",\r\n    \"CAN_PROCESS_ORDERS\"\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://{{HOST}}/roles/9/permissions",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "roles",
+                "9",
+                "permissions"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/roles/9/permissions' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"permissions\": [\r\n    \"CAN_PLACE_ORDERS\"\r\n  ]\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete permission from Role",
+          "id": "dda47420-e6f4-424e-b6a2-824a8fad862c",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{ADMIN_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"permissions\": [\r\n    \"CAN_PROCESS_ORDERS\"\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://{{HOST}}/roles/9/permissions",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "roles",
+                "9",
+                "permissions"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'http://localhost:8080/roles/9/permissions' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"permissions\": [\r\n    \"CAN_PROCESS_ORDERS\"\r\n  ]\r\n}'"
+          },
+          "response": []
+        }
+      ],
+      "id": "3c3a4a52-822b-4dea-9eb3-bdb58e36c01b"
+    },
+    {
+      "name": "Users Copy",
+      "item": [
+        {
+          "name": "Get All Users",
+          "id": "25983ec4-ab52-4453-bbcd-218d87de9a4b",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{ADMIN_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://{{HOST}}/users?page=0&size=10",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/users' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "Get User by UUID",
+          "id": "40194c30-f9a9-42fd-9f30-ab955919ec19",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{ADMIN_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://{{HOST}}/users/8423a8b8-65e9-47b2-ad18-48905721db74",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "users",
+                "8423a8b8-65e9-47b2-ad18-48905721db74"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/users/8af8628c-935b-4948-a12c-c210c562b6ff' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "Add new user",
+          "id": "c0775076-5c5c-41b0-9a51-31fad736acf4",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{ADMIN_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"fullName\": \"Manan Sharma\",\r\n  \"email\": \"manan1@gmail.com\",\r\n  \"mobileNumber\": \"6077048353\",\r\n  \"password\": \"Asdf@1234\",\r\n  \"roleName\": \"ADMIN\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://{{HOST}}/users",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "users"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/users' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"fullName\": \"Manan Sharma\",\r\n  \"email\": \"manan@gmail.com\",\r\n  \"mobileNumber\": \"6077048853\",\r\n  \"password\": \"Asdf@1234\",\r\n  \"roleName\": \"CUSTOMER\"\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete User",
+          "id": "ccd3111f-eea0-4498-941f-2cd1c448e472",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{ADMIN_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://{{HOST}}/users/1",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "users",
+                "1"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'http://localhost:8080/users/1' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "Add Admin User",
+          "id": "b4d6c4d3-4450-42cb-adc2-a318027abacc",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{ADMIN_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"test@gmail.com\",\r\n  \"password\": \"Asdf@1234\",\r\n  \"fullName\": \"Test\",\r\n  \"roleEnum\": \"ADMIN\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://{{HOST}}/admins",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "admins"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/admins' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"email\": \"test@gmail.com\",\r\n  \"password\": \"Asdf@1234\",\r\n  \"fullName\": \"Test\",\r\n  \"roleEnum\": \"ADMIN\"\r\n}'"
+          },
+          "response": []
+        }
+      ],
+      "id": "b77b55b4-6185-4b31-bf64-d176337dd5df"
+    },
+    {
+      "name": "Categories Copy",
+      "item": [
+        {
+          "name": "Get All Categories",
+          "id": "a35ceea2-0d9a-425a-a1f5-2ad6ce1b877e",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{CUSTOMER_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/categories",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "categories"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/categories' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Category by ID",
+          "id": "0ed7dd60-060a-4c69-ad2e-c7b3a8c33934",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{ADMIN_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://{{HOST}}/categories/4",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "categories",
+                "4"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/categories/1' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "Get SubCategories with ParentID",
+          "id": "37783832-2adf-4370-ab68-960ce051902b",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{ADMIN_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://{{HOST}}/categories/subcategories/3",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "categories",
+                "subcategories",
+                "3"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/categories/subcategories/1' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "Add New Category",
+          "id": "20c8b6fe-a962-44d2-8114-cc08b859325c",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{ADMIN_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"categoryName\": \"Soda\",\r\n  \"description\": \"Contains all kind of Soda\",\r\n  \"imageUrl\": \"/sadfsadf/as.jpeg\",\r\n  \"displayOrder\": 1073741824,\r\n  \"is_taxable\": false,\r\n  \"isActive\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://{{HOST}}/categories",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "categories"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/categories' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"categoryName\": \"Sosa\",\r\n  \"description\": \"Contains all kind of Soda\",\r\n  \"imageUrl\": \"/sadfsadf/as.jpeg\",\r\n  \"displayOrder\": 1073741824,\r\n  \"isActive\": true\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Category",
+          "id": "a97554cb-dd94-402b-8b49-d58f0a34964a",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{ADMIN_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"categoryName\": \"Soda\",\r\n  \"description\": \"All types of soda drinks\"\r\n//   \"imageUrl\": \"string\",\r\n//   \"displayOrder\": 1073741824,\r\n//   \"isTaxable\": false,\r\n//   \"isActive\": true,\r\n//   \"parentCategoryId\": 9007199254740991\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://{{HOST}}/categories/14",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "categories",
+                "14"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'PUT' \\\r\n  'http://localhost:8080/categories/17' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"categoryName\": \"Beverages\",\r\n  \"description\": \"All types of drinks\",\r\n  \"imageUrl\": \"string\",\r\n  \"displayOrder\": 1073741824,\r\n  \"isTaxable\": false,\r\n  \"isActive\": true,\r\n  \"parentCategoryId\": 9007199254740991\r\n}'"
+          },
+          "response": []
+        }
+      ],
+      "id": "1eb63b0c-228b-4996-949d-269e7c9602c2"
+    },
+    {
+      "name": "Products Copy",
+      "item": [
+        {
+          "name": "Get All Products",
+          "id": "835b1f22-353b-43ac-a9e2-37bea1d22866",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{ADMIN_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://{{HOST}}/products?page=0&size=20",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/products?page=0&size=10' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Product by UUID",
+          "id": "652e507d-9ab2-459f-8166-1fc4707987ae",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{ADMIN_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://{{HOST}}/products/2434236c-bf49-4dd7-a7e0-adf2933cc704",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "products",
+                "2434236c-bf49-4dd7-a7e0-adf2933cc704"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/products/21df0606-d292-42fa-8575-eec5654e8729' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Product by CategoryID",
+          "id": "feae04ca-ad84-4e7d-b296-916344286c71",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{ADMIN_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://{{HOST}}/products/category/4",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "products",
+                "category",
+                "4"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/products/category/2' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "Add Product",
+          "id": "6a211dfe-ef1f-4fc0-a27a-a1f88c5e912d",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{ADMIN_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"productName\": \"Organic Apple Juice2\",\r\n  \"description\": \"Freshly squeezed apple juice without preservatives\",\r\n  \"brand\": \"HAPPY THURSDAY\",\r\n  \"categoryName\": \"Beer\",\r\n  \"taxCategory\": \"Alcoholic Beverage\",\r\n  \"isAlcoholic\": true,\r\n  \"isGlutenFree\": true,\r\n  \"isKosher\": true,\r\n  \"isWine\": false,\r\n  \"hasTobacco\": false,\r\n  \"hasCannabis\": false,\r\n  \"isReturnable\": true,\r\n  \"isPerishable\": true,\r\n  \"allergenInfo\": \"Contains nuts\",\r\n  \"nutritionalInfo\": \"100\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://{{HOST}}/products",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "products"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/products' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"productName\": \"Organic Apple Juice\",\r\n  \"description\": \"Freshly squeezed apple juice without preservatives\",\r\n  \"brand\": \"HAPPY THURSDAY\",\r\n  \"categoryName\": \"Beer\",\r\n  \"taxCategory\": \"Food\",\r\n  \"isAlcoholic\": false,\r\n  \"isGlutenFree\": true,\r\n  \"isKosher\": true,\r\n  \"isWine\": false,\r\n  \"hasTobacco\": false,\r\n  \"hasCannabis\": false,\r\n  \"isReturnable\": true,\r\n  \"isPerishable\": true,\r\n  \"allergenInfo\": \"Contains nuts\",\r\n  \"nutritionalInfo\": \"100\"\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "Add Product Variant",
+          "id": "25411fc8-36a6-40a2-9d6a-8b12a2704fd4",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{ADMIN_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"packageName\": \"12OZ CAN 2/12\",\r\n  \"abvPercentage\": 0,\r\n  \"thumbnailImageUrl\": \"/test.jpeg\",\r\n  \"fullSizeImageUrl\": \"/test.jpeg\",\r\n  \"retailUpc\": \"st345dfg34ring\",\r\n  \"caseUpc\": \"345dfg346t\",\r\n  \"unitPrice\": 0,\r\n  \"shelfLifeDays\": 1073741824,\r\n  \"alcoholByVolume\": 0,\r\n  \"weightGrams\": 0,\r\n  \"calories\": 0,\r\n  \"carbs\": 0,\r\n  \"ibuValue\": 0,\r\n  \"sugars\": 0,\r\n  \"addedSugars\": 0,\r\n  \"dimensionsCm\": \"12\",\r\n  \"storageInstructions\": \"Cold\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://{{HOST}}/products/801/variants",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "products",
+                "801",
+                "variants"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/products/804/variants' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"packageName\": \"string\",\r\n  \"abvPercentage\": 0,\r\n  \"thumbnailImageUrl\": \"string\",\r\n  \"fullSizeImageUrl\": \"string\",\r\n  \"retailUpc\": \"string\",\r\n  \"caseUpc\": \"string\",\r\n  \"unitPrice\": 0,\r\n  \"shelfLifeDays\": 1073741824,\r\n  \"alcoholByVolume\": 0,\r\n  \"weightGrams\": 0,\r\n  \"calories\": 0,\r\n  \"carbs\": 0,\r\n  \"ibuValue\": 0,\r\n  \"sugars\": 0,\r\n  \"addedSugars\": 0,\r\n  \"dimensionsCm\": \"string\",\r\n  \"storageInstructions\": \"string\"\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Product",
+          "id": "25931a4d-4e18-4e57-b551-59f65ef3e521",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{ADMIN_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nutritionalInfo\": \"120\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://{{HOST}}/products/16399cf4-3417-426a-b309-66c4dd1dfafc",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "products",
+                "16399cf4-3417-426a-b309-66c4dd1dfafc"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'PATCH' \\\r\n  'http://localhost:8080/products/16399cf4-3417-426a-b309-66c4dd1dfafc' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"productName\": \"Organic Apple Juice\",\r\n  \"description\": \"Freshly squeezed apple juice without preservatives\",\r\n  \"brand\": \"Nature'\\''s Best\",\r\n  \"categoryName\": \"Beverages\",\r\n  \"taxCategory\": \"Food\",\r\n  \"isAlcoholic\": false,\r\n  \"isGlutenFree\": true,\r\n  \"isKosher\": true,\r\n  \"isWine\": false,\r\n  \"hasTobacco\": false,\r\n  \"hasCannabis\": false,\r\n  \"isReturnable\": true,\r\n  \"isPerishable\": true,\r\n  \"allergenInfo\": \"Contains nuts\",\r\n  \"nutritionalInfo\": \"100\"\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "Update ProductVariant",
+          "id": "7a68bd6f-80de-49b3-a236-e3fdce84ef07",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{ADMIN_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"thumbnailImageUrl\": \"assets\\\\thumbnail\\\\HAPPY THURSDAY VARIETY 12OZ CAN 2-12.jpg\",\r\n    \"fullSizeImageUrl\": \"assets\\\\full_size_image\\\\HAPPY THURSDAY VARIETY 12OZ CAN 2-12.jpg\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://{{HOST}}/products/variants/379",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "products",
+                "variants",
+                "379"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'PATCH' \\\r\n  'http://localhost:8080/products/variants/1193' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"packageName\": \"string\",\r\n  \"abvPercentage\": 0,\r\n  \"thumbnailImageUrl\": \"string\",\r\n  \"fullSizeImageUrl\": \"string\",\r\n  \"retailUpc\": \"string\",\r\n  \"caseUpc\": \"string\",\r\n  \"unitPrice\": 0,\r\n  \"shelfLifeDays\": 1073741824,\r\n  \"alcoholByVolume\": 0,\r\n  \"weightGrams\": 0,\r\n  \"calories\": 0,\r\n  \"carbs\": 0,\r\n  \"ibuValue\": 0,\r\n  \"sugars\": 0,\r\n  \"addedSugars\": 0,\r\n  \"dimensionsCm\": \"string\",\r\n  \"storageInstructions\": \"string\"\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Product",
+          "id": "5ff66af2-71a2-4f24-9b9a-80fb49329908",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{ADMIN_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://{{HOST}}/products/16399cf4-3417-426a-b309-66c4dd1dfafc",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "products",
+                "16399cf4-3417-426a-b309-66c4dd1dfafc"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'http://localhost:8080/products/16399cf4-3417-426a-b309-66c4dd1dfafc' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete ProductVariant",
+          "id": "7defa163-e6e6-460b-9059-52736c96426a",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{ADMIN_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://{{HOST}}/products/variants/1193",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "products",
+                "variants",
+                "1193"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'http://localhost:8080/products/variants/1193' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        }
+      ],
+      "id": "c9eb4496-9743-4a22-a455-a7a007c06946"
+    },
+    {
+      "name": "Store Copy",
+      "item": [
+        {
+          "name": "Get All Stores",
+          "id": "65219611-ae42-472c-b679-7d05b23cc8bd",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{ADMIN_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://{{HOST}}/stores",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "stores"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/stores' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Store by UUID",
+          "id": "a9fd011e-4480-479a-8d00-413948569b6b",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://{{HOST}}/stores/43144452-e162-405b-9d60-5c8b4c2e026d",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "stores",
+                "43144452-e162-405b-9d60-5c8b4c2e026d"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/stores/43144452-e162-405b-9d60-5c8b4c2e026d' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Store",
+          "id": "b78a48c0-2a90-4548-91c2-8a0b357c11d1",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{ADMIN_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n//   \"storeName\": \"string\",\r\n//   \"corporationName\": \"string\",\r\n  \"ein\": 9007199254740993\r\n//   \"licenseNumber\": \"string\",\r\n//   \"liquorLicenseUrl\": \"string\",\r\n//   \"description\": \"string\",\r\n//   \"contactEmail\": \"string\",\r\n//   \"contactPhone\": \"string\",\r\n//   \"deliveryRadiusKm\": 0,\r\n//   \"minimumOrderAmount\": 0,\r\n//   \"averagePreparationTime\": 1073741824,\r\n//   \"isCurrentlyAcceptingOrders\": true,\r\n//   \"rating\": 0,\r\n//   \"taxRate\": 0,\r\n//   \"commissionRate\": 0,\r\n//   \"isActive\": true,\r\n//   \"latitude\": 0,\r\n//   \"longitude\": 0\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://{{HOST}}/stores/43144452-e162-405b-9d60-5c8b4c2e026d",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "stores",
+                "43144452-e162-405b-9d60-5c8b4c2e026d"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'PUT' \\\r\n  'http://localhost:8080/stores/43144452-e162-405b-9d60-5c8b4c2e026d' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"storeId\": 9007199254740991,\r\n  \"uuid\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\r\n  \"storeName\": \"string\",\r\n  \"corporationName\": \"string\",\r\n  \"ein\": 9007199254740991,\r\n  \"licenseNumber\": \"string\",\r\n  \"liquorLicenseUrl\": \"string\",\r\n  \"description\": \"string\",\r\n  \"address\": {\r\n    \"id\": 9007199254740991,\r\n    \"uuid\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\r\n    \"user\": {\r\n      \"id\": 9007199254740991,\r\n      \"uuid\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\r\n      \"fullName\": \"string\",\r\n      \"email\": \"string\",\r\n      \"mobileNumber\": \"string\",\r\n      \"passwordHash\": \"string\",\r\n      \"emailVerified\": true,\r\n      \"mobileVerified\": true,\r\n      \"twoFactorEnabled\": true,\r\n      \"twoFactorSecret\": \"string\",\r\n      \"accountStatus\": \"string\",\r\n      \"failedLoginAttempts\": 1073741824,\r\n      \"failedOTPAttempts\": 1073741824,\r\n      \"lastLoginAt\": \"2025-05-09T21:14:44.767Z\",\r\n      \"passwordResetToken\": \"string\",\r\n      \"passwordResetExpires\": \"2025-05-09T21:14:44.767Z\",\r\n      \"otp\": \"string\",\r\n      \"otpExpiresAt\": \"2025-05-09T21:14:44.767Z\",\r\n      \"refreshToken\": \"string\",\r\n      \"refreshTokenExpiry\": \"2025-05-09T21:14:44.767Z\",\r\n      \"role\": {\r\n        \"id\": 9007199254740991,\r\n        \"name\": \"string\",\r\n        \"description\": \"string\",\r\n        \"permissions\": [\r\n          \"CAN_BROWSE_PRODUCTS\"\r\n        ],\r\n        \"isActive\": true,\r\n        \"updatedAt\": \"2025-05-09T21:14:44.767Z\",\r\n        \"createdAt\": \"2025-05-09T21:14:44.767Z\"\r\n      },\r\n      \"createdAt\": \"2025-05-09T21:14:44.767Z\",\r\n      \"updatedAt\": \"2025-05-09T21:14:44.767Z\"\r\n    },\r\n    \"addressType\": \"string\",\r\n    \"address1\": \"string\",\r\n    \"address2\": \"string\",\r\n    \"city\": \"string\",\r\n    \"state\": \"string\",\r\n    \"zipcode\": \"string\",\r\n    \"country\": \"string\",\r\n    \"borough\": \"string\",\r\n    \"nearestSubway\": \"string\",\r\n    \"buildingAccessInstructions\": \"string\",\r\n    \"deliveryNotes\": \"string\",\r\n    \"createdAt\": \"2025-05-09T21:14:44.767Z\",\r\n    \"updatedAt\": \"2025-05-09T21:14:44.767Z\",\r\n    \"verified\": true,\r\n    \"default\": true\r\n  },\r\n  \"owner\": {\r\n    \"id\": 9007199254740991,\r\n    \"uuid\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\r\n    \"fullName\": \"string\",\r\n    \"email\": \"string\",\r\n    \"mobileNumber\": \"string\",\r\n    \"passwordHash\": \"string\",\r\n    \"emailVerified\": true,\r\n    \"mobileVerified\": true,\r\n    \"twoFactorEnabled\": true,\r\n    \"twoFactorSecret\": \"string\",\r\n    \"accountStatus\": \"string\",\r\n    \"failedLoginAttempts\": 1073741824,\r\n    \"failedOTPAttempts\": 1073741824,\r\n    \"lastLoginAt\": \"2025-05-09T21:14:44.767Z\",\r\n    \"passwordResetToken\": \"string\",\r\n    \"passwordResetExpires\": \"2025-05-09T21:14:44.767Z\",\r\n    \"otp\": \"string\",\r\n    \"otpExpiresAt\": \"2025-05-09T21:14:44.767Z\",\r\n    \"refreshToken\": \"string\",\r\n    \"refreshTokenExpiry\": \"2025-05-09T21:14:44.767Z\",\r\n    \"role\": {\r\n      \"id\": 9007199254740991,\r\n      \"name\": \"string\",\r\n      \"description\": \"string\",\r\n      \"permissions\": [\r\n        \"CAN_BROWSE_PRODUCTS\"\r\n      ],\r\n      \"isActive\": true,\r\n      \"updatedAt\": \"2025-05-09T21:14:44.767Z\",\r\n      \"createdAt\": \"2025-05-09T21:14:44.767Z\"\r\n    },\r\n    \"createdAt\": \"2025-05-09T21:14:44.767Z\",\r\n    \"updatedAt\": \"2025-05-09T21:14:44.767Z\"\r\n  },\r\n  \"contactEmail\": \"string\",\r\n  \"contactPhone\": \"string\",\r\n  \"deliveryRadiusKm\": 0,\r\n  \"minimumOrderAmount\": 0,\r\n  \"averagePreparationTime\": 1073741824,\r\n  \"isCurrentlyAcceptingOrders\": true,\r\n  \"rating\": 0,\r\n  \"taxRate\": 0,\r\n  \"commissionRate\": 0,\r\n  \"isActive\": true,\r\n  \"latitude\": 0,\r\n  \"longitude\": 0,\r\n  \"createdAt\": \"2025-05-09T21:14:44.767Z\",\r\n  \"updatedAt\": \"2025-05-09T21:14:44.767Z\",\r\n  \"operatingHoursList\": [\r\n    {\r\n      \"id\": 9007199254740991,\r\n      \"store\": \"string\",\r\n      \"dayOfWeek\": 1073741824,\r\n      \"closingTime\": \"2025-05-09T21:14:44.767Z\",\r\n      \"openingTime\": \"2025-05-09T21:14:44.767Z\",\r\n      \"isClosed\": true,\r\n      \"createdAt\": \"2025-05-09T21:14:44.767Z\",\r\n      \"updatedAt\": \"2025-05-09T21:14:44.767Z\"\r\n    }\r\n  ],\r\n  \"holidayHoursList\": [\r\n    {\r\n      \"id\": 9007199254740991,\r\n      \"store\": \"string\",\r\n      \"holidayDate\": \"2025-05-09\",\r\n      \"openingTime\": {\r\n        \"hour\": 1073741824,\r\n        \"minute\": 1073741824,\r\n        \"second\": 1073741824,\r\n        \"nano\": 1073741824\r\n      },\r\n      \"closingTime\": {\r\n        \"hour\": 1073741824,\r\n        \"minute\": 1073741824,\r\n        \"second\": 1073741824,\r\n        \"nano\": 1073741824\r\n      },\r\n      \"isClosed\": true,\r\n      \"createdAt\": \"2025-05-09T21:14:44.767Z\",\r\n      \"updatedAt\": \"2025-05-09T21:14:44.767Z\"\r\n    }\r\n  ]\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Store with UUID",
+          "id": "78e29001-567d-4fd0-803a-6558e09116ac",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{ADMIN_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://{{HOST}}/stores/uuid/24192710-a19b-44bc-817b-bebceeea2862",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "stores",
+                "uuid",
+                "24192710-a19b-44bc-817b-bebceeea2862"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'http://localhost:8080/stores/uuid/24192710-a19b-44bc-817b-bebceeea2862' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        }
+      ],
+      "id": "cec9de71-2f5d-4ead-b5fd-c47f461ddc39"
+    },
+    {
+      "name": "TopPicks Copy",
+      "item": [
+        {
+          "name": "Add to TopPicks",
+          "id": "df305b6f-1a01-49bc-a082-1c0f722e3bff",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{ADMIN_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://{{HOST}}/top-picks/2434236c-bf49-4dd7-a7e0-adf2933cc704?rankingScore=1",
+              "protocol": "http",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "top-picks",
+                "2434236c-bf49-4dd7-a7e0-adf2933cc704"
+              ],
+              "query": [
+                {
+                  "key": "rankingScore",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/top-picks/2434236c-bf49-4dd7-a7e0-adf2933cc704?rankingScore=1' \\\r\n  -H 'accept: */*' \\\r\n  -d ''"
+          },
+          "response": []
+        }
+      ],
+      "id": "0af2b520-13fe-4426-88d2-aa7b7ec7ee0f"
+    },
+    {
+      "name": "Remove Product from TopPick Copy",
+      "id": "1f087707-3b92-460e-bb54-67c0f5871637",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Authorization",
+            "value": "{{ADMIN_AUTH_TOKEN}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://{{HOST}}/top-picks/2434236c-bf49-4dd7-a7e0-adf2933cc704",
+          "protocol": "http",
+          "host": [
+            "{{HOST}}"
+          ],
+          "path": [
+            "top-picks",
+            "2434236c-bf49-4dd7-a7e0-adf2933cc704"
+          ]
+        },
+        "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'http://localhost:8080/top-picks/2434236c-bf49-4dd7-a7e0-adf2933cc704' \\\r\n  -H 'accept: */*'"
+      },
+      "response": []
+    },
+    {
+      "name": "Create New Admin Copy",
+      "id": "9ebc4490-2df7-4cff-8b50-d936a636c3b6",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"string\",\r\n  \"password\": \"string\",\r\n  \"fullName\": \"string\",\r\n  \"mobileNumber\": \"4609846353\",\r\n  \"roleName\": \"string\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/admins",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "admins"
+          ]
+        },
+        "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/admins' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"email\": \"string\",\r\n  \"password\": \"string\",\r\n  \"fullName\": \"string\",\r\n  \"mobileNumber\": \"4609846353\",\r\n  \"roleName\": \"string\"\r\n}'"
+      },
+      "response": []
+    },
+    {
+      "name": "Super Admin Login Copy",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "1b2f5e5d-84b5-4eef-8745-e5a2a92fe5a7",
+            "exec": [
+              "let response = pm.response.json();\r",
+              "\r",
+              "if (response.token) {\r",
+              "    let bearerToken = \"Bearer \" + response.token;\r",
+              "    pm.environment.set(\"ADMIN_AUTH_TOKEN\", bearerToken);\r",
+              "    console.log(\"Bearer token saved to environment variable: auth_token\");\r",
+              "} else {\r",
+              "    console.warn(\"Token not found in response.\");\r",
+              "}\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "id": "f31df62a-5ea2-4a95-ae38-3f4be183551e",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"identifier\": \"devops@evolotek.ai\",\r\n  \"password\": \"987654\",\r\n  \"roleName\": \"SUPER_ADMIN\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://{{HOST}}/auth/login",
+          "protocol": "http",
+          "host": [
+            "{{HOST}}"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ]
+        },
+        "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/auth/login' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"email\": \"devops@evolotek.ai\",\r\n  \"password\": \"987654\"\r\n}'"
+      },
+      "response": []
+    }
+  ]
+}

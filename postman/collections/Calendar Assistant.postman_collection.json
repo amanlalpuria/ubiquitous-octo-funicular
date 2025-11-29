@@ -1,0 +1,23 @@
+{
+  "info": {
+    "_postman_id": "4dd243ca-a889-441a-a113-d88910fffc9d",
+    "name": "Calendar Assistant",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "8268501",
+    "_collection_link": "https://evolotek.postman.co/workspace/My-Workspace~5dd4aff7-3537-4b77-85e7-55c11920c4a0/collection/8268501-4dd243ca-a889-441a-a113-d88910fffc9d?action=share&source=collection_link&creator=8268501"
+  },
+  "item": [
+    {
+      "name": "GetData",
+      "id": "e3a86e9e-4215-4815-8765-37c87756e797",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    }
+  ]
+}

@@ -1,0 +1,4080 @@
+{
+  "info": {
+    "_postman_id": "f3845efc-ad5d-471b-89cd-4e36db383e26",
+    "name": "KAPS",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "8268501",
+    "_collection_link": "https://evolotek.postman.co/workspace/My-Workspace~5dd4aff7-3537-4b77-85e7-55c11920c4a0/collection/8268501-f3845efc-ad5d-471b-89cd-4e36db383e26?action=share&source=collection_link&creator=8268501"
+  },
+  "item": [
+    {
+      "name": "Customer",
+      "item": [
+        {
+          "name": "Login",
+          "item": [
+            {
+              "name": "Send OTP",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "9c746158-0df3-4abc-b584-62f3ecf52056",
+                    "exec": [
+                      "let response = pm.response.json();\r",
+                      "\r",
+                      "if (response.accessToken) {\r",
+                      "    let bearerToken = response.accessToken;\r",
+                      "    pm.environment.set(\"ADMIN_AUTH_TOKEN\", bearerToken);\r",
+                      "    console.log(\"Bearer token saved to environment variable: ADMIN_AUTH_TOKEN\");\r",
+                      "} else {\r",
+                      "    console.warn(\"Token not found in response.\");\r",
+                      "}\r",
+                      "\r",
+                      "if (response.refreshToken) {\r",
+                      "    let refresh = response.refreshToken;\r",
+                      "    pm.environment.set(\"ADMIN_REFRESH_TOKEN\", refresh);\r",
+                      "    console.log(\"Refresh token saved to environment variable: ADMIN_REFRESH_TOKEN\");\r",
+                      "} else {\r",
+                      "    console.warn(\"REFRESH_TOKEN not found in response.\");\r",
+                      "}\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "id": "b1bdf75a-6a87-496a-86f8-135a0eb0387b",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"mobile_no\": \"{{CUSTOMER_MOBILE_NUMBER}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/vt_partner/send_otp",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "vt_partner",
+                    "send_otp"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8000/api/vt_partner/send_otp/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"mobile_no\": \"+917030688664\"\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Login with OTP",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "687d0f12-cb4a-4811-82df-38a65d1d6bad",
+                    "exec": [
+                      "let response = pm.response.json();\r",
+                      "\r",
+                      "if (response.access_token) {\r",
+                      "    let bearerToken = response.access_token;\r",
+                      "    pm.environment.set(\"CUSTOMER_AUTH_TOKEN\", bearerToken);\r",
+                      "    console.log(\"Bearer token saved to environment variable: CUSTOMER_AUTH_TOKEN\");\r",
+                      "} else {\r",
+                      "    console.warn(\"Token not found in response.\");\r",
+                      "}\r",
+                      "\r",
+                      "if (response.refresh_token) {\r",
+                      "    let refresh = response.refresh_token;\r",
+                      "    pm.environment.set(\"CUSTOMER_REFRESH_TOKEN\", refresh);\r",
+                      "    console.log(\"Refresh token saved to environment variable: CUSTOMER_REFRESH_TOKEN\");\r",
+                      "} else {\r",
+                      "    console.warn(\"REFRESH_TOKEN not found in response.\");\r",
+                      "}\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "id": "a8a40540-56a4-4e31-973f-66bb332478f0",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"mobile_no\": \"{{CUSTOMER_MOBILE_NUMBER}}\",\r\n  \"otp\": \"743597\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/vt_partner/login",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "vt_partner",
+                    "login"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8000/api/vt_partner/login/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"mobile_no\": \"7030688664\",\r\n  \"otp\": \"747805\"\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Refresh Token",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "e3101a73-de45-4e89-92ee-552aeabddfb4",
+                    "exec": [
+                      "let response = pm.response.json();\r",
+                      "\r",
+                      "if (response.access_token) {\r",
+                      "    let bearerToken = response.access_token;\r",
+                      "    pm.environment.set(\"CUSTOMER_AUTH_TOKEN\", bearerToken);\r",
+                      "    console.log(\"Bearer token saved to environment variable: CUSTOMER_AUTH_TOKEN\");\r",
+                      "} else {\r",
+                      "    console.warn(\"Token not found in response.\");\r",
+                      "}\r",
+                      "\r",
+                      "if (response.refresh_token) {\r",
+                      "    let refresh = response.refresh_token;\r",
+                      "    pm.environment.set(\"CUSTOMER_REFRESH_TOKEN\", refresh);\r",
+                      "    console.log(\"Refresh token saved to environment variable: CUSTOMER_REFRESH_TOKEN\");\r",
+                      "} else {\r",
+                      "    console.warn(\"REFRESH_TOKEN not found in response.\");\r",
+                      "}\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "id": "06d3676a-9083-421e-9fc7-4a47bb8477bf",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"refresh_token\": \"{{CUSTOMER_REFRESH_TOKEN}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/vt_partner/refresh-token",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "vt_partner",
+                    "refresh-token"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8000/api/vt_partner/refresh-token/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"refresh_token\": \"string\"\r\n}'"
+              },
+              "response": []
+            }
+          ],
+          "id": "2786a566-e03f-4923-8c1f-9c35c6adbacd"
+        }
+      ],
+      "id": "7952a1d6-e281-415b-bd17-7d66098edb45"
+    },
+    {
+      "name": "Partner",
+      "item": [
+        {
+          "name": "Coin",
+          "item": [
+            {
+              "name": "Get Coins Summary",
+              "id": "ecf7ae15-df99-47cf-9473-ba6d6633c5bf",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"customer_id\": 1,\r\n  \"auth\": \"string\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/vt_partner/get_coins_summary",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "vt_partner",
+                    "get_coins_summary"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8000/api/vt_partner/get_coins_summary' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"customer_id\": 1,\r\n  \"auth\": \"string\"\r\n}'"
+              },
+              "response": []
+            }
+          ],
+          "id": "4332ac12-52c4-488d-8e35-82b22f698aa9"
+        },
+        {
+          "name": "Login",
+          "item": [
+            {
+              "name": "Send OTP",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "9c746158-0df3-4abc-b584-62f3ecf52056",
+                    "exec": [
+                      "let response = pm.response.json();\r",
+                      "\r",
+                      "if (response.accessToken) {\r",
+                      "    let bearerToken = response.accessToken;\r",
+                      "    pm.environment.set(\"ADMIN_AUTH_TOKEN\", bearerToken);\r",
+                      "    console.log(\"Bearer token saved to environment variable: ADMIN_AUTH_TOKEN\");\r",
+                      "} else {\r",
+                      "    console.warn(\"Token not found in response.\");\r",
+                      "}\r",
+                      "\r",
+                      "if (response.refreshToken) {\r",
+                      "    let refresh = response.refreshToken;\r",
+                      "    pm.environment.set(\"ADMIN_REFRESH_TOKEN\", refresh);\r",
+                      "    console.log(\"Refresh token saved to environment variable: ADMIN_REFRESH_TOKEN\");\r",
+                      "} else {\r",
+                      "    console.warn(\"REFRESH_TOKEN not found in response.\");\r",
+                      "}\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "id": "1967b3d1-a9c7-4ea3-b3d3-ded9046f5574",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM",
+                    "disabled": true
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"mobile_no\": \"{{CUSTOMER_MOBILE_NUMBER}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/vt_partner/send_otp",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "vt_partner",
+                    "send_otp"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8000/api/vt_partner/send_otp/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"mobile_no\": \"+917030688664\"\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Login with OTP",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "687d0f12-cb4a-4811-82df-38a65d1d6bad",
+                    "exec": [
+                      "let response = pm.response.json();\r",
+                      "\r",
+                      "if (response.access_token) {\r",
+                      "    let bearerToken = response.access_token;\r",
+                      "    pm.environment.set(\"PARTNER_AUTH_TOKEN\", bearerToken);\r",
+                      "    console.log(\"Bearer token saved to environment variable: PARTNER_AUTH_TOKEN\");\r",
+                      "} else {\r",
+                      "    console.warn(\"Token not found in response.\");\r",
+                      "}\r",
+                      "\r",
+                      "if (response.refresh_token) {\r",
+                      "    let refresh = response.refresh_token;\r",
+                      "    pm.environment.set(\"PARTNER_REFRESH_TOKEN\", refresh);\r",
+                      "    console.log(\"Refresh token saved to environment variable: PARTNER_REFRESH_TOKEN\");\r",
+                      "} else {\r",
+                      "    console.warn(\"REFRESH_TOKEN not found in response.\");\r",
+                      "}"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "id": "56c21524-796d-4b53-aa96-403a9eb85a23",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"mobile_no\": \"{{CUSTOMER_MOBILE_NUMBER}}\",\r\n  \"otp\": \"340812\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/vt_partner/goods_driver_login",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "vt_partner",
+                    "goods_driver_login"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8000/api/vt_partner/login/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"mobile_no\": \"7030688664\",\r\n  \"otp\": \"747805\"\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Refresh Token",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "e3101a73-de45-4e89-92ee-552aeabddfb4",
+                    "exec": [
+                      "let response = pm.response.json();\r",
+                      "\r",
+                      "if (response.access_token) {\r",
+                      "    let bearerToken = response.access_token;\r",
+                      "    pm.environment.set(\"CUSTOMER_AUTH_TOKEN\", bearerToken);\r",
+                      "    console.log(\"Bearer token saved to environment variable: CUSTOMER_AUTH_TOKEN\");\r",
+                      "} else {\r",
+                      "    console.warn(\"Token not found in response.\");\r",
+                      "}\r",
+                      "\r",
+                      "if (response.refresh_token) {\r",
+                      "    let refresh = response.refresh_token;\r",
+                      "    pm.environment.set(\"CUSTOMER_REFRESH_TOKEN\", refresh);\r",
+                      "    console.log(\"Refresh token saved to environment variable: CUSTOMER_REFRESH_TOKEN\");\r",
+                      "} else {\r",
+                      "    console.warn(\"REFRESH_TOKEN not found in response.\");\r",
+                      "}\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "id": "28d7fcf2-a3f5-4f7f-b8f5-7bdffad801f2",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"refresh_token\": \"{{PARTNER_REFRESH_TOKEN}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/vt_partner/refresh-token",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "vt_partner",
+                    "refresh-token"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8000/api/vt_partner/refresh-token/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"refresh_token\": \"string\"\r\n}'"
+              },
+              "response": []
+            }
+          ],
+          "id": "5b482fd8-f2a6-4011-87c6-e6c36bfc1088"
+        }
+      ],
+      "id": "bdbc49bd-f53e-419f-9437-ad2dde82f13f"
+    },
+    {
+      "name": "Admin Dashboard",
+      "item": [
+        {
+          "name": "Banners",
+          "item": [
+            {
+              "name": "Get Banners",
+              "id": "bf2739da-ecc0-4e62-a34d-ec80d3cbcca2",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/banners/all?include_deleted=true",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "banners",
+                    "all"
+                  ],
+                  "query": [
+                    {
+                      "key": "include_deleted",
+                      "value": "true"
+                    }
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8000/api/dashboard/banners/all?include_deleted=false' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM'"
+              },
+              "response": []
+            },
+            {
+              "name": "Create Banner",
+              "id": "892813c0-704d-47b8-a573-68292eaa396b",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"banner_title\": \"Main Banner2\",\r\n  \"banner_description\": \"Goods Delivery\",\r\n  \"banner_image\": \"https://kaps-storage-bucket.s3.amazonaws.com/uploads/20250616_030951.jpg\",\r\n  \"banner_type\": \"banner\",\r\n  \"start_date\": \"2025-06-16 00:00:00\",\r\n  \"end_date\": \"2025-07-12 00:00:00\",\r\n  \"status\": 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/banners/create",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "banners",
+                    "create"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8000/api/dashboard/banners/create' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"banner_title\": \"Main Banner2\",\r\n  \"banner_description\": \"Goods Delivery\",\r\n  \"banner_image\": \"https://kaps-storage-bucket.s3.amazonaws.com/uploads/20250616_030951.jpg\",\r\n  \"banner_type\": \"banner\",\r\n  \"start_date\": \"2025-06-16 00:00:00\",\r\n  \"end_date\": \"2025-07-12 00:00:00\",\r\n  \"status\": 1\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Banner",
+              "id": "81e5ce1b-1e8c-4424-85c9-efe79fee6ead",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"hard_delete\": false\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/banners/delete?banner_id=2",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "banners",
+                    "delete"
+                  ],
+                  "query": [
+                    {
+                      "key": "banner_id",
+                      "value": "2"
+                    }
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'http://localhost:8000/api/dashboard/banners/delete?banner_id=1' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"hard_delete\": true\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Update Banner",
+              "id": "e6748201-4051-4ea9-9615-c6e9e9b9272e",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"banner_title\": \"Main Banner\",\r\n  \"banner_description\": \"Goods Delivery\",\r\n  \"banner_image\": \"https://kaps-storage-bucket.s3.amazonaws.com/uploads/20250616_030951.jpg\",\r\n  \"banner_type\": \"banner\",\r\n  \"start_date\": \"2025-06-16 00:00:00\",\r\n  \"end_date\": \"2025-07-12 00:00:00\",\r\n  \"status\": 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/banners/update?banner_id=1",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "banners",
+                    "update"
+                  ],
+                  "query": [
+                    {
+                      "key": "banner_id",
+                      "value": "1"
+                    }
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'PATCH' \\\r\n  'http://localhost:8000/api/dashboard/banners/update?banner_id=1' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"banner_title\": \"Main Banner\",\r\n  \"banner_description\": \"Goods Delivery\",\r\n  \"banner_image\": \"https://kaps-storage-bucket.s3.amazonaws.com/uploads/20250616_030951.jpg\",\r\n  \"banner_type\": \"banner\",\r\n  \"start_date\": \"2025-06-16 00:00:00\",\r\n  \"end_date\": \"2025-07-12 00:00:00\",\r\n  \"status\": 0\r\n}'"
+              },
+              "response": []
+            }
+          ],
+          "id": "74ab41e6-9feb-434c-9509-3616320b2c9e"
+        },
+        {
+          "name": "Cities",
+          "item": [
+            {
+              "name": "Get All Citites",
+              "id": "f866e57e-1da9-44f3-b835-3384eab37af3",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyNDM2MjU1LCJpYXQiOjE3NjI0MzI2NTUsImp0aSI6ImZjOTIwM2MxYzk4MDRjYTVhNjhlZmM4YjY5Y2E4Y2RjIiwiYWRtaW5faWQiOjEsImVtYWlsIjoiYW1hbi5sYWxwdXJpYUBldm9sb3Rlay5haSIsImFkbWluX3JvbGUiOiJBRE1JTiIsImFkbWluX25hbWUiOiJBbWFuIExhbHB1cmlhIn0.-twDLNNqAlVEZwT5gycyYOFtJa8uIIw4eJO_jYKAA4o",
+                    "disabled": true
+                  }
+                ],
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/cities/",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "cities",
+                    ""
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8000/api/dashboard/cities/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'X-CSRFTOKEN: Z0v1aJil2UMvMfijoHD2aV9Hkf0FuIFP5vBEjSFDL6qSIC9lhcWIYM6gqktw1dVr'"
+              },
+              "response": []
+            },
+            {
+              "name": "Update City",
+              "id": "79a62853-0d97-4c36-aed2-162ae28e2170",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "Z0v1aJil2UMvMfijoHD2aV9Hkf0FuIFP5vBEjSFDL6qSIC9lhcWIYM6gqktw1dVr"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"base_price\": 10\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/cities/1/update/",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "cities",
+                    "1",
+                    "update",
+                    ""
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'PATCH' \\\r\n  'http://localhost:8000/api/dashboard/cities/1/update/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: Z0v1aJil2UMvMfijoHD2aV9Hkf0FuIFP5vBEjSFDL6qSIC9lhcWIYM6gqktw1dVr' \\\r\n  -d '{\r\n  \"base_price\": 10\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Delete City",
+              "id": "4663bf10-ad26-4386-a82b-a71d7f0122aa",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "Z0v1aJil2UMvMfijoHD2aV9Hkf0FuIFP5vBEjSFDL6qSIC9lhcWIYM6gqktw1dVr"
+                  }
+                ],
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/cities/2/delete/?hard=true",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "cities",
+                    "2",
+                    "delete",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "hard",
+                      "value": "true"
+                    }
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'http://localhost:8000/api/dashboard/cities/1/delete/?hard=true' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'X-CSRFTOKEN: Z0v1aJil2UMvMfijoHD2aV9Hkf0FuIFP5vBEjSFDL6qSIC9lhcWIYM6gqktw1dVr'"
+              },
+              "response": []
+            },
+            {
+              "name": "Add New City",
+              "id": "56e09322-1136-4b0c-806d-119b457f5205",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "Z0v1aJil2UMvMfijoHD2aV9Hkf0FuIFP5vBEjSFDL6qSIC9lhcWIYM6gqktw1dVr"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"city_name\": \"Pune\",\r\n  \"pincode\": 411001,\r\n  \"pincode_until\": 412101,\r\n  \"description\": \"Pune\",\r\n  \"bg_image\": \"https://kaps-storeage-bucket.s3.amazonaws.com/uploads/20250928_104130.jpeg\",\r\n  \"base_price\": 0,\r\n  \"outstation_distance\": 60\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/cities/add/",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "cities",
+                    "add",
+                    ""
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8000/api/dashboard/cities/add/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: Z0v1aJil2UMvMfijoHD2aV9Hkf0FuIFP5vBEjSFDL6qSIC9lhcWIYM6gqktw1dVr' \\\r\n  -d '{\r\n  \"city_name\": \"Jaipur\",\r\n  \"pincode\": 302001,\r\n  \"pincode_until\": 302028,\r\n  \"description\": \"Jaipur is the capital of India’s Rajasthan state\",\r\n  \"bg_image\": \"https://kaps-storeage-bucket.s3.amazonaws.com/uploads/20250928_104130.jpeg\",\r\n  \"base_price\": 0,\r\n  \"outstation_distance\": 50\r\n}'"
+              },
+              "response": []
+            }
+          ],
+          "id": "fe4dd1c4-f29f-436d-abd8-37e091c40985"
+        },
+        {
+          "name": "Services",
+          "item": [
+            {
+              "name": "Get Services",
+              "id": "6d06b9ca-4e17-4828-936a-ef349b9767e4",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "N9JGjZGEQTA4oDFcq6k9Rwz10BmXRCJYTEPjs83Wz5erk0wejBDPFnwA6GPOo7ZA"
+                  }
+                ],
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/services",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "services"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8000/api/dashboard/services' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'X-CSRFTOKEN: N9JGjZGEQTA4oDFcq6k9Rwz10BmXRCJYTEPjs83Wz5erk0wejBDPFnwA6GPOo7ZA'"
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Services",
+              "id": "5ab0d3e1-035b-49e9-a0bb-13a78c30a8aa",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "kYr5dl0Svqn4kzKfCJyocxjerA4fHtbdqtxImunaeC1rgWBhveR40ogNxFx6eYrP"
+                  }
+                ],
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/service/delete?category_id=5",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "service",
+                    "delete"
+                  ],
+                  "query": [
+                    {
+                      "key": "category_id",
+                      "value": "5"
+                    }
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'http://localhost:8000/api/dashboard/service/delete?category_id=5' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'X-CSRFTOKEN: kYr5dl0Svqn4kzKfCJyocxjerA4fHtbdqtxImunaeC1rgWBhveR40ogNxFx6eYrP'"
+              },
+              "response": []
+            },
+            {
+              "name": "Update Service",
+              "id": "d06c3c11-e473-49c6-8fc6-7d6dedcb1b68",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "kYr5dl0Svqn4kzKfCJyocxjerA4fHtbdqtxImunaeC1rgWBhveR40ogNxFx6eYrP"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n            \"category_id\": 5,\r\n            \"category_name\": \"COMING SOON\"\r\n        }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/service/update",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "service",
+                    "update"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'PATCH' \\\r\n  'http://localhost:8000/api/dashboard/service/update' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: kYr5dl0Svqn4kzKfCJyocxjerA4fHtbdqtxImunaeC1rgWBhveR40ogNxFx6eYrP' \\\r\n  -d '{\r\n            \"category_id\": 5,\r\n            \"category_name\": \"COMING SOON\"\r\n        }'"
+              },
+              "response": []
+            },
+            {
+              "name": "Add Service Type",
+              "id": "e4afaad6-50cd-4bcb-a526-8bc91ce76e0e",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "N9JGjZGEQTA4oDFcq6k9Rwz10BmXRCJYTEPjs83Wz5erk0wejBDPFnwA6GPOo7ZA"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"category_type\": \"Delivery\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/service_type/add",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "service_type",
+                    "add"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8000/api/dashboard/service_type/add' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: N9JGjZGEQTA4oDFcq6k9Rwz10BmXRCJYTEPjs83Wz5erk0wejBDPFnwA6GPOo7ZA' \\\r\n  -d '{\r\n  \"category_type\": \"Delivery\"\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Get Service Type",
+              "id": "07020732-8c51-4b43-ae07-f8a6f6fdadfb",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "N9JGjZGEQTA4oDFcq6k9Rwz10BmXRCJYTEPjs83Wz5erk0wejBDPFnwA6GPOo7ZA"
+                  }
+                ],
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/service_types",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "service_types"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8000/api/dashboard/service_types' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'X-CSRFTOKEN: N9JGjZGEQTA4oDFcq6k9Rwz10BmXRCJYTEPjs83Wz5erk0wejBDPFnwA6GPOo7ZA'"
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Service Type",
+              "id": "804f1f09-d086-4dba-8ad7-92603774caf5",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "N9JGjZGEQTA4oDFcq6k9Rwz10BmXRCJYTEPjs83Wz5erk0wejBDPFnwA6GPOo7ZA"
+                  }
+                ],
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/service_type/delete?cat_type_id=1",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "service_type",
+                    "delete"
+                  ],
+                  "query": [
+                    {
+                      "key": "cat_type_id",
+                      "value": "1"
+                    }
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'http://localhost:8000/api/dashboard/service_type/delete?cat_type_id=1' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'X-CSRFTOKEN: N9JGjZGEQTA4oDFcq6k9Rwz10BmXRCJYTEPjs83Wz5erk0wejBDPFnwA6GPOo7ZA'"
+              },
+              "response": []
+            },
+            {
+              "name": "Update Service Type",
+              "id": "a4888465-dfe2-4783-bf07-39d8a025c126",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "N9JGjZGEQTA4oDFcq6k9Rwz10BmXRCJYTEPjs83Wz5erk0wejBDPFnwA6GPOo7ZA"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"cat_type_id\": 1,\r\n  \"category_type\": \"DELIVERY\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/service_type/update",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "service_type",
+                    "update"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'PATCH' \\\r\n  'http://localhost:8000/api/dashboard/service_type/update' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: N9JGjZGEQTA4oDFcq6k9Rwz10BmXRCJYTEPjs83Wz5erk0wejBDPFnwA6GPOo7ZA' \\\r\n  -d '{\r\n  \"cat_type_id\": 1,\r\n  \"category_type\": \"DELIVERY\"\r\n}'"
+              },
+              "response": []
+            }
+          ],
+          "id": "bf36559f-ee71-4e86-b89f-74011ecf1af6"
+        },
+        {
+          "name": "Pincodes",
+          "item": [
+            {
+              "name": "Delete Pincode",
+              "id": "1ca115fb-2562-483f-8b9c-cc73d5263d77",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "NTPlr8cXFHUHohiiPJFI5eYO6JPxEvUjToVYAhzfoTy4kE9kIeYoT5VncOiob0aV"
+                  }
+                ],
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/pincodes/delete/?pincode_id=83&hard_delete=true",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "pincodes",
+                    "delete",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "pincode_id",
+                      "value": "83"
+                    },
+                    {
+                      "key": "hard_delete",
+                      "value": "true"
+                    }
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'http://localhost:8000/api/dashboard/pincodes/delete/?pincode_id=83&hard_delete=true' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'X-CSRFTOKEN: NTPlr8cXFHUHohiiPJFI5eYO6JPxEvUjToVYAhzfoTy4kE9kIeYoT5VncOiob0aV'"
+              },
+              "response": []
+            },
+            {
+              "name": "Update Pincode",
+              "id": "fa6323ea-07c6-458f-929e-35e272abb017",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "NTPlr8cXFHUHohiiPJFI5eYO6JPxEvUjToVYAhzfoTy4kE9kIeYoT5VncOiob0aV"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"pincode_id\": 88,\r\n  \"pincode\": \"302031\",\r\n  \"city_id\": 3,\r\n  \"status\": 0\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/pincodes/update/",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "pincodes",
+                    "update",
+                    ""
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'PATCH' \\\r\n  'http://localhost:8000/api/dashboard/pincodes/update/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: NTPlr8cXFHUHohiiPJFI5eYO6JPxEvUjToVYAhzfoTy4kE9kIeYoT5VncOiob0aV' \\\r\n  -d '{\r\n  \"pincode_id\": 88,\r\n  \"pincode\": \"302031\",\r\n  \"city_id\": 3,\r\n  \"status\": 0\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Bulk Add Pincodes",
+              "id": "be34ef00-8a6d-47a1-9238-0dfa126a348a",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "NTPlr8cXFHUHohiiPJFI5eYO6JPxEvUjToVYAhzfoTy4kE9kIeYoT5VncOiob0aV"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"city_id\": 3,\r\n  \"pincodes\": [\r\n    \"302029\",\r\n\"302030\",\r\n\"302031\"\r\n  ],\r\n  \"status\": 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/pincodes/bulk/",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "pincodes",
+                    "bulk",
+                    ""
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8000/api/dashboard/pincodes/bulk/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: NTPlr8cXFHUHohiiPJFI5eYO6JPxEvUjToVYAhzfoTy4kE9kIeYoT5VncOiob0aV' \\\r\n  -d '{\r\n  \"city_id\": 3,\r\n  \"pincodes\": [\r\n    \"302029\",\r\n\"302030\",\r\n\"302031\"\r\n  ],\r\n  \"status\": 1\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Add Pincode",
+              "id": "0ef67277-6c45-49e3-b2be-eff0a7d03475",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "NTPlr8cXFHUHohiiPJFI5eYO6JPxEvUjToVYAhzfoTy4kE9kIeYoT5VncOiob0aV"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"city_id\": 3,\r\n  \"pincode\": \"302027\",\r\n  \"status\": 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/pincodes/create/",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "pincodes",
+                    "create",
+                    ""
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8000/api/dashboard/pincodes/create/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: NTPlr8cXFHUHohiiPJFI5eYO6JPxEvUjToVYAhzfoTy4kE9kIeYoT5VncOiob0aV' \\\r\n  -d '{\r\n  \"city_id\": 3,\r\n  \"pincode\": \"302027\",\r\n  \"status\": 1\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Get Pincodes",
+              "id": "4e21d677-3e46-406c-aeaa-51da04b313f0",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "NTPlr8cXFHUHohiiPJFI5eYO6JPxEvUjToVYAhzfoTy4kE9kIeYoT5VncOiob0aV"
+                  }
+                ],
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/pincodes/?city_id=1",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "pincodes",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "city_id",
+                      "value": "1"
+                    }
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8000/api/dashboard/pincodes/?city_id=3' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'X-CSRFTOKEN: NTPlr8cXFHUHohiiPJFI5eYO6JPxEvUjToVYAhzfoTy4kE9kIeYoT5VncOiob0aV'"
+              },
+              "response": []
+            }
+          ],
+          "id": "2998ed98-3488-4dcf-9a9a-4293b3b3361c"
+        },
+        {
+          "name": "FAQ",
+          "item": [
+            {
+              "name": "Add FAQ",
+              "id": "cac8a863-a18c-4285-80ac-832401f98605",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "RdUahq4DxS9FvTrBXOE1MzjpYZFIO732XI0NqzrVg4N2rgiDQjXHAqgY448zlCjE"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"question\": \"How can I book a goods delivery?\",\r\n  \"answer\": \"You can book a delivery through our website or mobile app by providing pickup and drop-off details.\",\r\n  \"category_id\": 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/faq/add/",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "faq",
+                    "add",
+                    ""
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8000/api/dashboard/faq/add/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: RdUahq4DxS9FvTrBXOE1MzjpYZFIO732XI0NqzrVg4N2rgiDQjXHAqgY448zlCjE' \\\r\n  -d '{\r\n  \"question\": \"How can I book a goods delivery?\",\r\n  \"answer\": \"You can book a delivery through our website or mobile app by providing pickup and drop-off details.\",\r\n  \"category_id\": 1\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Get All FAQ",
+              "id": "fed3f6c1-f4b5-4f0d-a90d-85ea4a01ea9f",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "RdUahq4DxS9FvTrBXOE1MzjpYZFIO732XI0NqzrVg4N2rgiDQjXHAqgY448zlCjE"
+                  }
+                ],
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/faqs/?category_id=1",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "faqs",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "category_id",
+                      "value": "1"
+                    }
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8000/api/dashboard/faqs/?category_id=1' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'X-CSRFTOKEN: RdUahq4DxS9FvTrBXOE1MzjpYZFIO732XI0NqzrVg4N2rgiDQjXHAqgY448zlCjE'"
+              },
+              "response": []
+            },
+            {
+              "name": "Get FAQ by ID",
+              "id": "a0d2c986-3cf9-4413-8515-078e12b1a0fd",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "RdUahq4DxS9FvTrBXOE1MzjpYZFIO732XI0NqzrVg4N2rgiDQjXHAqgY448zlCjE"
+                  }
+                ],
+                "url": {
+                  "raw": "{{HOST}}api/dashboard/faq/?faq_id=1",
+                  "host": [
+                    "{{HOST}}api"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "faq",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "faq_id",
+                      "value": "1"
+                    }
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8000/api/dashboard/faq/?faq_id=1' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'X-CSRFTOKEN: RdUahq4DxS9FvTrBXOE1MzjpYZFIO732XI0NqzrVg4N2rgiDQjXHAqgY448zlCjE'"
+              },
+              "response": []
+            },
+            {
+              "name": "Update FAQ",
+              "id": "1d0ea261-b752-4a12-a46a-015ca274a1cb",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "RdUahq4DxS9FvTrBXOE1MzjpYZFIO732XI0NqzrVg4N2rgiDQjXHAqgY448zlCjE"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"faq_id\": 2,\r\n  \"question\": \"How can I book a Goods delivery?\",\r\n  \"answer\": \"You can book a delivery through our website/mobile app by providing pickup and drop-off details.\",\r\n  \"category_id\": 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/faq/update/",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "faq",
+                    "update",
+                    ""
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'PATCH' \\\r\n  'http://localhost:8000/api/dashboard/faq/update/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: RdUahq4DxS9FvTrBXOE1MzjpYZFIO732XI0NqzrVg4N2rgiDQjXHAqgY448zlCjE' \\\r\n  -d '{\r\n  \"faq_id\": 2,\r\n  \"question\": \"How can I book a Goods delivery?\",\r\n  \"answer\": \"You can book a delivery through our website/mobile app by providing pickup and drop-off details.\",\r\n  \"category_id\": 1\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Delete FAQ",
+              "id": "2fde16ba-4f23-422d-bc17-68800829bb37",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "RdUahq4DxS9FvTrBXOE1MzjpYZFIO732XI0NqzrVg4N2rgiDQjXHAqgY448zlCjE"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"faq_id\": 2\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/faq/delete/",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "faq",
+                    "delete",
+                    ""
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'http://localhost:8000/api/dashboard/faq/delete/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: RdUahq4DxS9FvTrBXOE1MzjpYZFIO732XI0NqzrVg4N2rgiDQjXHAqgY448zlCjE' \\\r\n  -d '{\r\n  \"faq_id\": 2\r\n}'"
+              },
+              "response": []
+            }
+          ],
+          "id": "ce935c4a-76a4-43ee-8954-fbe8f7242802"
+        },
+        {
+          "name": "Branch",
+          "item": [
+            {
+              "name": "Get Branch by ID",
+              "id": "ee2b04ee-9fa1-44fe-b028-ed8b9c4620f9",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "B4vBuHINrM2La9cDRj2XHKA6w7igq3l1HzBeDQ55aYG86w3FKOlDvBxFCcL7XyBD"
+                  }
+                ],
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/branch/?branch_id=2",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "branch",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "branch_id",
+                      "value": "2"
+                    }
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8000/api/dashboard/branch/?branch_id=1' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'X-CSRFTOKEN: B4vBuHINrM2La9cDRj2XHKA6w7igq3l1HzBeDQ55aYG86w3FKOlDvBxFCcL7XyBD'"
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Branch",
+              "id": "bf034cc4-7283-4f8d-a6a2-05c821393877",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "B4vBuHINrM2La9cDRj2XHKA6w7igq3l1HzBeDQ55aYG86w3FKOlDvBxFCcL7XyBD"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"branch_id\": 1,\r\n  \"delete_type\": \"hard\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/branch/delete/",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "branch",
+                    "delete",
+                    ""
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'http://localhost:8000/api/dashboard/branch/delete/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: B4vBuHINrM2La9cDRj2XHKA6w7igq3l1HzBeDQ55aYG86w3FKOlDvBxFCcL7XyBD' \\\r\n  -d '{\r\n  \"branch_id\": 1,\r\n  \"delete_type\": \"hard\"\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Add Branch",
+              "id": "d4c628e0-5896-4836-9ffb-65f0a6ebac98",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "B4vBuHINrM2La9cDRj2XHKA6w7igq3l1HzBeDQ55aYG86w3FKOlDvBxFCcL7XyBD"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"branch_name\": \"Kothrud Office\",\r\n  \"location\": \"Kothrud\",\r\n  \"city_id\": 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/branch/add/",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "branch",
+                    "add",
+                    ""
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8000/api/dashboard/branch/add/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: B4vBuHINrM2La9cDRj2XHKA6w7igq3l1HzBeDQ55aYG86w3FKOlDvBxFCcL7XyBD' \\\r\n  -d '{\r\n  \"branch_name\": \"Murlipura Head Office\",\r\n  \"location\": \"Jaipur\",\r\n  \"city_id\": 1\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Update Branch",
+              "id": "0d841dc9-e854-47d4-927d-fd7e4b8dbc70",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "B4vBuHINrM2La9cDRj2XHKA6w7igq3l1HzBeDQ55aYG86w3FKOlDvBxFCcL7XyBD"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"branch_id\": 2,\r\n  \"branch_name\": \"VDN Head Office\",\r\n  \"location\": \"Jaipur\",\r\n  \"branch_status\": \"Active\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/branch/update/",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "branch",
+                    "update",
+                    ""
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'PATCH' \\\r\n  'http://localhost:8000/api/dashboard/branch/update/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: B4vBuHINrM2La9cDRj2XHKA6w7igq3l1HzBeDQ55aYG86w3FKOlDvBxFCcL7XyBD' \\\r\n  -d '{\r\n  \"branch_id\": 2,\r\n  \"branch_name\": \"VDN Head Office\",\r\n  \"location\": \"Jaipur\",\r\n  \"branch_status\": \"Active\"\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Get Branch by City ID",
+              "id": "ffc35f70-cc45-41c3-9a8b-68c72aee94da",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/branches/?admin_id=2",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "branches",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "city_id",
+                      "value": "1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "admin_id",
+                      "value": "2"
+                    }
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8000/api/dashboard/branches/?city_id=1' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM'"
+              },
+              "response": []
+            }
+          ],
+          "id": "e4a85dd1-d326-4870-ae1a-d3e38020047d"
+        },
+        {
+          "name": "Auth",
+          "item": [
+            {
+              "name": "Refresh Token",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "d8f0bf4d-525f-472f-804e-5cd6bc5fd7e8",
+                    "exec": [
+                      "let response = pm.response.json();\r",
+                      "\r",
+                      "if (response.accessToken) {\r",
+                      "    let bearerToken = response.accessToken;\r",
+                      "    pm.environment.set(\"ADMIN_AUTH_TOKEN\", bearerToken);\r",
+                      "    console.log(\"Bearer token saved to environment variable: ADMIN_AUTH_TOKEN\");\r",
+                      "} else {\r",
+                      "    console.warn(\"Token not found in response.\");\r",
+                      "}\r",
+                      "\r",
+                      "if (response.refreshToken) {\r",
+                      "    let refresh = response.refreshToken;\r",
+                      "    pm.environment.set(\"ADMIN_REFRESH_TOKEN\", refresh);\r",
+                      "    console.log(\"Refresh token saved to environment variable: ADMIN_REFRESH_TOKEN\");\r",
+                      "} else {\r",
+                      "    console.warn(\"REFRESH_TOKEN not found in response.\");\r",
+                      "}\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "id": "6e7114ce-3b79-4d6c-ab1c-c8c6a98936aa",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"refresh\": \"{{ADMIN_REFRESH_TOKEN}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/auth/token/refresh",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "auth",
+                    "token",
+                    "refresh"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8000/api/dashboard/auth/token/refresh' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"refresh\": \"string\"\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Login",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "7bdaf6a8-4d84-42f2-bd0c-4b71e30c07a5",
+                    "exec": [
+                      "let response = pm.response.json();\r",
+                      "\r",
+                      "if (response.accessToken) {\r",
+                      "    let bearerToken = response.accessToken;\r",
+                      "    pm.environment.set(\"ADMIN_AUTH_TOKEN\", bearerToken);\r",
+                      "    console.log(\"Bearer token saved to environment variable: ADMIN_AUTH_TOKEN\");\r",
+                      "} else {\r",
+                      "    console.warn(\"Token not found in response.\");\r",
+                      "}\r",
+                      "\r",
+                      "if (response.refreshToken) {\r",
+                      "    let refresh = response.refreshToken;\r",
+                      "    pm.environment.set(\"ADMIN_REFRESH_TOKEN\", refresh);\r",
+                      "    console.log(\"Refresh token saved to environment variable: ADMIN_REFRESH_TOKEN\");\r",
+                      "} else {\r",
+                      "    console.warn(\"REFRESH_TOKEN not found in response.\");\r",
+                      "}\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "id": "5f5b1976-b0a7-433b-a24f-1605d26204b4",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"email\": \"swwapnilyadav@gmail.com\",\r\n  \"password\": \"admin@123\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/auth/login",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "auth",
+                    "login"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8000/api/dashboard/auth/login' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"email\": \"aman.lalpuria@evolotek.ai\",\r\n  \"password\": \"Asdf@1234\"\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Logout",
+              "id": "0f40e173-1e71-4a25-907a-5e7493f89777",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"refresh\": \"string\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/auth/logout",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "auth",
+                    "logout"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8000/api/dashboard/auth/logout' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"refresh\": \"string\"\r\n}'"
+              },
+              "response": []
+            }
+          ],
+          "id": "4cc0b3de-efe8-44ae-8114-794885661c9b"
+        },
+        {
+          "name": "Customer Cancel Reason",
+          "item": [
+            {
+              "name": "Get Customer Cancel Reason",
+              "id": "951ef3f6-89df-4533-8da0-e2b4ca4e46d7",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/cancel_reasons/list?include_deleted=true",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "cancel_reasons",
+                    "list"
+                  ],
+                  "query": [
+                    {
+                      "key": "include_deleted",
+                      "value": "true"
+                    }
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8000/api/dashboard/cancel_reasons/list' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM'"
+              },
+              "response": []
+            },
+            {
+              "name": "Create Customer Cancel Reason",
+              "id": "4719023d-2a00-4e2c-8716-970c71b66036",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"reason\": \"Not Required Anymore\",\r\n  \"category_id\": 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/cancel_reasons/create",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "cancel_reasons",
+                    "create"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8000/api/dashboard/cancel_reasons/create' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"reason\": \"string\",\r\n  \"category_id\": 0\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Customer Cancel Reason",
+              "id": "a2f30ad7-e2f4-4bcc-911f-d6e8f8c9d785",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"reason_id\": 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/cancel_reasons/delete",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "cancel_reasons",
+                    "delete"
+                  ],
+                  "query": [
+                    {
+                      "key": "hard_delete",
+                      "value": "true",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'http://localhost:8000/api/dashboard/cancel_reasons/delete?hard_delete=true' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"reason_id\": 24\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Update Customer Cancel Reason",
+              "id": "9ef731e0-638d-48bf-b308-189342e49a7a",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"reason_id\": 1,\r\n  \"reason\": \"Driver Unreachable\",\r\n  \"category_id\": 2,\r\n   \"is_deleted\": false\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/cancel_reasons/update",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "cancel_reasons",
+                    "update"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'PUT' \\\r\n  'http://localhost:8000/api/dashboard/cancel_reasons/update' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"reason_id\": 1,\r\n  \"reason\": \"Driver Unreachable\",\r\n  \"category_id\": 2\r\n}'"
+              },
+              "response": []
+            }
+          ],
+          "id": "6c74fb61-938e-4754-9e6f-bd76843cdcc4"
+        },
+        {
+          "name": "Driver Cancel Reason",
+          "item": [
+            {
+              "name": "Driver Cancel Reason",
+              "id": "e1284734-f8db-4fae-bb25-ad686004efe1",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/driver_cancel_reasons/list?include_deleted=true",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "driver_cancel_reasons",
+                    "list"
+                  ],
+                  "query": [
+                    {
+                      "key": "include_deleted",
+                      "value": "true"
+                    }
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8000/api/dashboard/driver_cancel_reasons/list?include_deleted=true' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM'"
+              },
+              "response": []
+            },
+            {
+              "name": "Add Driver Cancel Reason",
+              "id": "cd847947-2c58-4f03-aa30-d2562da58d02",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"reason\": \"Not Allowed\",\r\n  \"category_id\": 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/driver_cancel_reasons/create",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "driver_cancel_reasons",
+                    "create"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8000/api/dashboard/driver_cancel_reasons/create' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"reason\": \"Not Allowed\",\r\n  \"category_id\": 1\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Driver Cancel Reason",
+              "id": "8082311d-8797-452f-b91c-b6f6123bf385",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"reason_id\": 27\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/driver_cancel_reasons/delete?hard_delete=true",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "driver_cancel_reasons",
+                    "delete"
+                  ],
+                  "query": [
+                    {
+                      "key": "hard_delete",
+                      "value": "true"
+                    }
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'http://localhost:8000/api/dashboard/driver_cancel_reasons/delete?hard_delete=true' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"reason_id\": 27\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Update Driver Cancel Reason",
+              "id": "56a36c17-5e23-4c88-ac6f-ca46410d5ca2",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"reason_id\": 1,\r\n  \"reason\": \"Trip assigned by Mistake\",\r\n  \"category_id\": 4,\r\n  \"is_deleted\": false\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/driver_cancel_reasons/update",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "driver_cancel_reasons",
+                    "update"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'PUT' \\\r\n  'http://localhost:8000/api/dashboard/driver_cancel_reasons/update' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"reason_id\": 1,\r\n  \"reason\": \"Trip assigned by Mistake\",\r\n  \"category_id\": 4,\r\n  \"is_deleted\": false\r\n}'"
+              },
+              "response": []
+            }
+          ],
+          "id": "2522d74d-65e4-4518-9c2f-112796d2630f"
+        },
+        {
+          "name": "Goods Type",
+          "item": [
+            {
+              "name": "Get Goods Type",
+              "id": "8479f8e5-7017-4d03-9d34-e081f1e84b94",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/goods-types?include_deleted=true",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "goods-types"
+                  ],
+                  "query": [
+                    {
+                      "key": "include_deleted",
+                      "value": "true"
+                    }
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8000/api/dashboard/goods-types?include_deleted=true' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM'"
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Goods Type",
+              "id": "c7092a68-6390-4a52-b3b8-5533009a6e32",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/goods-types/delete?goods_type_id=5&hard_delete=true",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "goods-types",
+                    "delete"
+                  ],
+                  "query": [
+                    {
+                      "key": "goods_type_id",
+                      "value": "5"
+                    },
+                    {
+                      "key": "hard_delete",
+                      "value": "true"
+                    }
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'http://localhost:8000/api/dashboard/goods-types/delete/5/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM'"
+              },
+              "response": []
+            },
+            {
+              "name": "Add Goods Type",
+              "id": "c1f9475b-72d8-4aa5-9027-17af84c540b0",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"goods_type_name\": \"Raw Material\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/goods-types/create",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "goods-types",
+                    "create"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8000/api/dashboard/goods-types/create' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"goods_type_name\": \"Raw Material\"\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Update Goods Type",
+              "id": "bbe71dde-f3cd-4ef8-a906-6cb0e7a7dc77",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"goods_type_id\": 6,\r\n  \"goods_type_name\": \"Other/Materials\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/goods-types/update",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "goods-types",
+                    "update"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'PUT' \\\r\n  'http://localhost:8000/api/dashboard/goods-types/update' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"goods_type_id\": 6,\r\n  \"goods_type_name\": \"Other/Materials\"\r\n}'"
+              },
+              "response": []
+            }
+          ],
+          "id": "212e455a-afed-4b88-9f8b-52aea9a0c230"
+        },
+        {
+          "name": "Query Master",
+          "item": [
+            {
+              "name": "Get Master Queries",
+              "id": "8312c358-3b28-4c24-b4eb-eba76ccb40c3",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/master_queries/?app_name=MOB_CUST",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "master_queries",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "app_name",
+                      "value": "MOB_CUST"
+                    }
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8000/api/dashboard/master_queries/?app_name=MOB_CUST' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM'"
+              },
+              "response": []
+            },
+            {
+              "name": "Get Master Queries with ID",
+              "id": "50ab6d29-c537-469f-aed5-ef63e42b391a",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/master_queries/4/",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "master_queries",
+                    "4",
+                    ""
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8000/api/dashboard/master_queries/2/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM'"
+              },
+              "response": []
+            },
+            {
+              "name": "Add Master Queries",
+              "id": "47e94aee-1957-489c-8130-b34950c8ea81",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"app_name\": \"MOB_CUST\",\r\n    \"query_id\": \"ADD_NEW_CUSTOMER_ID\",\r\n    \"query\": \"INSERT INTO vtpartner.customers_tbl (mobile_no)\",\r\n    \"description\": \"Insert customer id only and send it back to the customer\",\r\n    \"change_logs\": \"Updating Initial query\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/master_queries/",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "master_queries",
+                    ""
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8000/api/dashboard/master_queries/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"app_name\": \"MOB_CUST\",\r\n        \"query_id\": \"ADD_NEW_CUSTOMER_ID\",\r\n        \"query\": \"INSERT INTO vtpartner.customers_tbl (mobile_no)\",\r\n        \"description\": \"Insert customer id only and send it back to the customer\",\r\n        \"change_logs\": \"Updating Initial query\"\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Master Queries",
+              "id": "7f8226c7-5e9b-4775-8e0d-fad1b36e11e1",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/master_queries/2/",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "master_queries",
+                    "2",
+                    ""
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'http://localhost:8000/api/dashboard/master_queries/2/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM'"
+              },
+              "response": []
+            },
+            {
+              "name": "Update Master Queries",
+              "id": "d5af6eb8-e4d1-4bfc-bef7-3d9894463a9e",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"app_name\": \"MOB_CUSTAPP\",\r\n    \"query_id\": \"ADD_NEW_CUSTOMER_ID\",\r\n    \"query\": \"INSERT INTO vtpartner.customers_tbl (mobile_no)\",\r\n    \"description\": \"Insert customer id only and send it back to the customer\",\r\n    \"change_logs\": \"Updating Initial query\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/master_queries/4/",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "master_queries",
+                    "4",
+                    ""
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'PUT' \\\r\n  'http://localhost:8000/api/dashboard/master_queries/4/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n    \"app_name\": \"MOB_CUSTAPP\",\r\n    \"query_id\": \"ADD_NEW_CUSTOMER_ID\",\r\n    \"query\": \"INSERT INTO vtpartner.customers_tbl (mobile_no)\",\r\n    \"description\": \"Insert customer id only and send it back to the customer\",\r\n    \"change_logs\": \"Updating Initial query\"\r\n}'"
+              },
+              "response": []
+            }
+          ],
+          "id": "3e62c6ab-80f6-4767-8aa4-59ccf71c7491"
+        },
+        {
+          "name": "App Content",
+          "item": [
+            {
+              "name": "Get App Content",
+              "id": "8b8d71e2-4cae-463a-8ed3-d6a34b42c13a",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/api/app-content/",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "api",
+                    "app-content",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "screen_name",
+                      "value": "customer_splash_screen",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8000/api/dashboard/api/app-content/?screen_name=agent_location_type' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM'"
+              },
+              "response": []
+            },
+            {
+              "name": "Delete App Content",
+              "id": "654798bf-4c26-4928-819a-808c60852d1a",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"hard_delete\": true\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/api/app-content/delete?content_id=1",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "api",
+                    "app-content",
+                    "delete"
+                  ],
+                  "query": [
+                    {
+                      "key": "content_id",
+                      "value": "1"
+                    }
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'http://localhost:8000/api/dashboard/api/app-content/delete?content_id=1' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"hard_delete\": true\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Add App Content",
+              "id": "2abcce23-14df-4cfb-9d35-60f905ce8ba4",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"screen_name\": \"onboarding_1\",\r\n    \"title\": \"Pickup  & Drop anywhere\",\r\n    \"description\": \"Choose your pickup & drop location from within the area which you required\",\r\n    \"image_url\": \"https://kaps-storeage-bucket.s3.amazonaws.com/uploads/20250714_135753.png\",\r\n    \"sort_order\": 1,\r\n    \"status\": 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/api/app-content/",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "api",
+                    "app-content",
+                    ""
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8000/api/dashboard/api/app-content/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n\r\n\"screen_name\": \"onboarding_1\",\r\n            \"title\": \"Pickup  & Drop anywhere\",\r\n            \"description\": \"Choose your pickup & drop location from within the area which you required\",\r\n            \"image_url\": \"https://kaps-storeage-bucket.s3.amazonaws.com/uploads/20250714_135753.png\",\r\n            \"sort_order\": 1,\r\n            \"status\": 1\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Update App Content",
+              "id": "53b06ffc-8f03-4e2f-8c16-a95e9da262be",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"screen_name\": \"onboarding_1\",\r\n    \"title\": \"Pickup  & Drop anywhere\",\r\n    \"description\": \"Choose your pickup & drop location from within the area which you required\",\r\n    \"image_url\": \"https://kaps-storeage-bucket.s3.amazonaws.com/uploads/20250714_135753.png\",\r\n    \"sort_order\": 1,\r\n    \"status\": 0,\r\n  \"content_id\": 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/api/app-content/",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "api",
+                    "app-content",
+                    ""
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'PUT' \\\r\n  'http://localhost:8000/api/dashboard/api/app-content/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"screen_name\": \"onboarding_1\",\r\n    \"title\": \"Pickup  & Drop anywhere\",\r\n    \"description\": \"Choose your pickup & drop location from within the area which you required\",\r\n    \"image_url\": \"https://kaps-storeage-bucket.s3.amazonaws.com/uploads/20250714_135753.png\",\r\n    \"sort_order\": 1,\r\n    \"status\": 1,\r\n  \"content_id\": 13\r\n}'"
+              },
+              "response": []
+            }
+          ],
+          "id": "9a55ec45-920c-41e8-ba11-7f906d96adb4"
+        },
+        {
+          "name": "SubCategory",
+          "item": [
+            {
+              "name": "Get Subcategory",
+              "id": "6aa1c98f-8db7-4a3f-9425-3f69bb10775c",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/api/sub-categories/?include_deleted=true",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "api",
+                    "sub-categories",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "include_deleted",
+                      "value": "true"
+                    }
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8000/api/dashboard/api/sub-categories/?include_deleted=true' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM'"
+              },
+              "response": []
+            },
+            {
+              "name": "Get SubCategory by ID",
+              "id": "44e9694c-61fa-46b5-aae3-3aaaad5bfda8",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/api/sub-categories/18/",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "api",
+                    "sub-categories",
+                    "18",
+                    ""
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8000/api/dashboard/api/sub-categories/5/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM'"
+              },
+              "response": []
+            },
+            {
+              "name": "Add Subcategory",
+              "id": "0040799f-ca07-4fc4-aada-1df825e7dc35",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"sub_cat_name\": \"Home Tutor\",\r\n    \"cat_id\": 5,\r\n    \"image\": \"https://kaps-storeage-bucket.s3.amazonaws.com/uploads/20250321_074716.jpeg\",\r\n    \"price_per_hour\": 1742543236.755257,\r\n    \"service_base_price\": 200.0,\r\n    \"penalty_charges_amount\": 200.0\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8000/api/dashboard/api/sub-categories/",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "api",
+                    "sub-categories",
+                    ""
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8000/api/dashboard/api/sub-categories/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"sub_cat_name\": \"Home Tutor\",\r\n    \"cat_id\": 5,\r\n    \"image\": \"https://kaps-storeage-bucket.s3.amazonaws.com/uploads/20250321_074716.jpeg\",\r\n    \"price_per_hour\": 1742543236.755257,\r\n    \"service_base_price\": 200.0,\r\n    \"penalty_charges_amount\": 200.0\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Subcategory",
+              "id": "8ffdc511-bfcd-4c82-8af5-99a2c1b1e87b",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/api/sub-categories/5/?hard=true",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "api",
+                    "sub-categories",
+                    "5",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "hard",
+                      "value": "true"
+                    }
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'http://localhost:8000/api/dashboard/api/sub-categories/5/?hard=true' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM'"
+              },
+              "response": []
+            },
+            {
+              "name": "Update SubCategory",
+              "id": "74a15729-27bb-485b-89d4-c44a2a7b7eb4",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"sub_cat_name\": \"Painter\",\r\n    \"cat_id\": 5,\r\n    \"image\": \"https://kaps-storeage-bucket.s3.amazonaws.com/uploads/20250507_080255.jpg\",\r\n    \"price_per_hour\": 1446679666.315534,\r\n    \"service_base_price\": 200.0,\r\n    \"penalty_charges_amount\": 100.0,\r\n    \"is_deleted\": true\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/api/sub-categories/9/",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "api",
+                    "sub-categories",
+                    "9",
+                    ""
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'PUT' \\\r\n  'http://localhost:8000/api/dashboard/api/sub-categories/9/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"sub_cat_name\": \"Painter\",\r\n            \"cat_id\": 5,\r\n            \"image\": \"https://kaps-storeage-bucket.s3.amazonaws.com/uploads/20250507_080255.jpg\",\r\n            \"price_per_hour\": 1746679666.315534,\r\n            \"service_base_price\": 200.0,\r\n            \"penalty_charges_amount\": 100.0,\r\n            \"is_deleted\": true\r\n}'"
+              },
+              "response": []
+            }
+          ],
+          "id": "3aac538f-a068-4b7e-bbd7-3961aaf42389"
+        },
+        {
+          "name": "Vehicle Price",
+          "item": [
+            {
+              "name": "Get Vehicle Price Types",
+              "id": "b401e0dc-fff1-4efa-abee-d3128f51cb5d",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/vehicle-price-types/all?include_deleted=true",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "vehicle-price-types",
+                    "all"
+                  ],
+                  "query": [
+                    {
+                      "key": "include_deleted",
+                      "value": "true"
+                    }
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8000/api/dashboard/vehicle-price-types/all?include_deleted=true' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM'"
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Vehicla Price Type",
+              "id": "d3ffa072-207f-46f2-b97a-d909329af43d",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"price_type_id\": 1,\r\n  \"hard_delete\": true\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/vehicle-price-types/delete",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "vehicle-price-types",
+                    "delete"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'http://localhost:8000/api/dashboard/vehicle-price-types/delete' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"price_type_id\": 1,\r\n  \"hard_delete\": true\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Update Vehicle Price Type",
+              "id": "23ce39e2-85bc-43dc-8f73-3ebbf5d1fc5d",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"price_type_id\": 2,\r\n    \"price_type\": \"Out Station\",\r\n    \"description\": \"Outstation prices declared\",\r\n    \"is_deleted\": false\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/vehicle-price-types/update",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "vehicle-price-types",
+                    "update"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'PUT' \\\r\n  'http://localhost:8000/api/dashboard/vehicle-price-types/update' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"price_type_id\": 0,\r\n  \"price_type\": \"string\",\r\n  \"description\": \"string\",\r\n  \"is_deleted\": true\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Add Vehicle Price Types",
+              "id": "947cc9f8-4047-48b9-8285-d7eadc93cac5",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"price_type\": \"Local\",\r\n  \"description\": \"Local described price\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/vehicle-price-types/create",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "vehicle-price-types",
+                    "create"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8000/api/dashboard/vehicle-price-types/create' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"price_type\": \"Local\",\r\n  \"description\": \"Local described price\"\r\n}'"
+              },
+              "response": []
+            }
+          ],
+          "id": "44aacaba-924f-4fa2-9299-0b172227f29a"
+        },
+        {
+          "name": "Recharge Plan",
+          "item": [
+            {
+              "name": "Get Recharge Plan",
+              "id": "1717047c-1a45-4352-a701-17d951395b4f",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/recharge-plans/?page=1&limit=10&category_id=1",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "recharge-plans",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    },
+                    {
+                      "key": "category_id",
+                      "value": "1"
+                    },
+                    {
+                      "key": "search",
+                      "value": "5 Day",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8000/api/dashboard/recharge-plans/?page=1&limit=10&category_id=1' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM'"
+              },
+              "response": []
+            },
+            {
+              "name": "Get Recharge Plan by ID",
+              "id": "af40efa2-6f94-4510-9fc7-9283627e730a",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/recharge-plans/9/",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "recharge-plans",
+                    "9",
+                    ""
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8000/api/dashboard/recharge-plans/1/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM'"
+              },
+              "response": []
+            },
+            {
+              "name": "Add Recharge Plan",
+              "id": "c841778b-d086-4754-9cc2-e8c5236396a9",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"plan_title\": \"45 Day Unlimited Rides\",\r\n    \"plan_description\": \"Incuding GST%\",\r\n    \"plan_days\": 45,\r\n    \"expiry_days\": 45,\r\n    \"plan_price\": 1.0,\r\n    \"category_id\": 1,\r\n    \"vehicle_id\": 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/recharge-plans/",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "recharge-plans",
+                    ""
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8000/api/dashboard/recharge-plans/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"plan_title\": \"45 Day Unlimited Rides\",\r\n    \"plan_description\": \"Incuding GST%\",\r\n    \"plan_days\": 45,\r\n    \"expiry_days\": 45,\r\n    \"plan_price\": 1.0,\r\n    \"category_id\": 1,\r\n    \"vehicle_id\": 1\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Recharge Plan",
+              "id": "1cfe4c06-03e0-4e2e-878c-bcca9acda999",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/recharge-plans/12/?hard_delete=true",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "recharge-plans",
+                    "12",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "hard_delete",
+                      "value": "true"
+                    }
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'http://localhost:8000/api/dashboard/recharge-plans/12/?hard_delete=true' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM'"
+              },
+              "response": []
+            },
+            {
+              "name": "Update Recharge Plan",
+              "id": "9a174bce-44ca-4097-81b6-717466b5a234",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"plan_title\": \"90 Day Unlimited Rides\",\r\n            \"plan_description\": \"Incuding GST%\",\r\n            \"plan_days\": 90,\r\n            \"expiry_days\": 90,\r\n            \"plan_price\": 1.0,\r\n            \"category_id\": 1,\r\n            \"vehicle_id\": 5\r\n}\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/recharge-plans/9/",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "recharge-plans",
+                    "9",
+                    ""
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'PUT' \\\r\n  'http://localhost:8000/api/dashboard/recharge-plans/9/' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM' \\\r\n  -d '{\r\n  \"plan_title\": \"30 Day Unlimited Rides\",\r\n            \"plan_description\": \"Incuding GST%\",\r\n            \"plan_days\": 90,\r\n            \"expiry_days\": 30,\r\n            \"plan_price\": 1.0,\r\n            \"category_id\": 1,\r\n            \"vehicle_id\": 5\r\n}\r\n'"
+              },
+              "response": []
+            }
+          ],
+          "id": "1a1ffc04-5c3c-4e79-bdf2-7ce869b75066"
+        },
+        {
+          "name": "Admin",
+          "item": [
+            {
+              "name": "Get Admin",
+              "id": "2a679443-90db-4e95-9917-3282b1f43f35",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ADMIN_AUTH_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-CSRFTOKEN",
+                    "value": "gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM"
+                  }
+                ],
+                "url": {
+                  "raw": "{{HOST}}/api/dashboard/admin/?admin_id=2",
+                  "host": [
+                    "{{HOST}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "admin",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "admin_id",
+                      "value": "2"
+                    }
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8000/api/dashboard/admin/?admin_id=1' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'X-CSRFTOKEN: gFgNjjxsTmOx6x1c3FtQY17JgfD1HFqM'"
+              },
+              "response": []
+            }
+          ],
+          "id": "3124fc67-b3d2-49ba-b051-43d9143c44a9"
+        }
+      ],
+      "id": "cbba0ea6-e581-446e-ac67-f66426e0b9ca"
+    }
+  ]
+}

@@ -1,0 +1,578 @@
+{
+  "info": {
+    "_postman_id": "34f7ab35-c969-4b91-999b-136a757087f2",
+    "name": "Redis Spring Boot",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "8268501",
+    "_collection_link": "https://evolotek.postman.co/workspace/My-Workspace~5dd4aff7-3537-4b77-85e7-55c11920c4a0/collection/8268501-34f7ab35-c969-4b91-999b-136a757087f2?action=share&source=collection_link&creator=8268501"
+  },
+  "item": [
+    {
+      "name": "Item String",
+      "item": [
+        {
+          "name": "Get Item String",
+          "id": "d2be16e0-81e9-422c-a8a2-40137461f0e7",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "localhost:9001/item-string/2",
+              "host": [
+                "localhost"
+              ],
+              "port": "9001",
+              "path": [
+                "item-string",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Item String",
+          "id": "85903a6e-a605-4840-8cb7-1d14a7f499a9",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "localhost:9001/item-string/all",
+              "host": [
+                "localhost"
+              ],
+              "port": "9001",
+              "path": [
+                "item-string",
+                "all"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DeleteAll String",
+          "id": "25627e38-7578-4292-b769-df1e61ba6567",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "localhost:9001/item-string/all",
+              "host": [
+                "localhost"
+              ],
+              "port": "9001",
+              "path": [
+                "item-string",
+                "all"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete String",
+          "id": "3282279b-bae3-4dee-9d3a-633dbfd523d9",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "localhost:9001/item-string/2",
+              "host": [
+                "localhost"
+              ],
+              "port": "9001",
+              "path": [
+                "item-string",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Refresh Item List",
+          "id": "0818aa87-7a25-43c1-a7e3-3e53cc8273ec",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:9001/item-string",
+              "host": [
+                "localhost"
+              ],
+              "port": "9001",
+              "path": [
+                "item-string"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Set Item String",
+          "id": "00e82cf8-879c-47a6-aec2-3d0bdbab8289",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\":2,\"name\":\"Manan\",\"company\":\"Fla\"}"
+            },
+            "url": {
+              "raw": "localhost:9001/item-string",
+              "host": [
+                "localhost"
+              ],
+              "port": "9001",
+              "path": [
+                "item-string"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Fake Data",
+          "id": "8b5c29db-637a-4f49-a16d-82f7619bda77",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:9001/fake-data",
+              "host": [
+                "localhost"
+              ],
+              "port": "9001",
+              "path": [
+                "fake-data"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "b9e92b83-2164-41f9-b162-faa64bb42688"
+    },
+    {
+      "name": "Item List",
+      "item": [
+        {
+          "name": "Add Item List",
+          "id": "aa40dfe7-3d9b-4278-8ee3-7c4f1b679e22",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\":2,\"name\":\"Manan\",\"company\":\"Null\"}"
+            },
+            "url": {
+              "raw": "localhost:9002/programmer-list",
+              "host": [
+                "localhost"
+              ],
+              "port": "9002",
+              "path": [
+                "programmer-list"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Refresh Item List",
+          "id": "e4c52a92-2116-4838-859a-b07d00e58c96",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:9001/item-string",
+              "host": [
+                "localhost"
+              ],
+              "port": "9001",
+              "path": [
+                "item-string"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Item List",
+          "id": "1dacd142-53e4-4398-81ed-655999c82215",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "localhost:9001/item-list/all",
+              "host": [
+                "localhost"
+              ],
+              "port": "9001",
+              "path": [
+                "item-list",
+                "all"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DeleteAll List",
+          "id": "95baafab-7ba8-46b2-ab1c-d9c0307e77c2",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "localhost:9001/item-list",
+              "host": [
+                "localhost"
+              ],
+              "port": "9001",
+              "path": [
+                "item-list"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "c5c44c86-6a33-42ee-b75f-af8eaa3de5a5"
+    },
+    {
+      "name": "Item Set",
+      "item": [
+        {
+          "name": "Add Item Set",
+          "id": "3df7ebec-9da0-4a46-985e-30c7b468f1c4",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\":3,\"name\":\"Aman Lalpuria\",\"company\":\"Juspay\"}"
+            },
+            "url": {
+              "raw": "localhost:9001/item-set",
+              "host": [
+                "localhost"
+              ],
+              "port": "9001",
+              "path": [
+                "item-set"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Item Set",
+          "id": "382a1c8d-1795-40ff-aa97-7e615be5f5bb",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "localhost:9001/item-set/all",
+              "host": [
+                "localhost"
+              ],
+              "port": "9001",
+              "path": [
+                "item-set",
+                "all"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Duplicate Item Set",
+          "id": "ead06c4e-439d-4048-a02c-e5c11ec22e70",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "localhost:9001/item-set/fake",
+              "host": [
+                "localhost"
+              ],
+              "port": "9001",
+              "path": [
+                "item-set",
+                "fake"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "IsEmpty ItemSet",
+          "id": "a767bf7f-9c82-47b7-8406-c123652c64ec",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n        \"id\": 1,\r\n        \"name\": \"Samsung\",\r\n        \"category\": \"Mobile\"\r\n    }"
+            },
+            "url": {
+              "raw": "localhost:9001/item-set/isEmpty",
+              "host": [
+                "localhost"
+              ],
+              "port": "9001",
+              "path": [
+                "item-set",
+                "isEmpty"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Refresh Item Set",
+          "id": "d7191cad-bd69-4565-a577-67a6fee1cee4",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:9001/item-set",
+              "host": [
+                "localhost"
+              ],
+              "port": "9001",
+              "path": [
+                "item-set"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DeleteAll Item Set",
+          "id": "5a8d8465-bf55-4c4c-b91f-bc2d42d64635",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "localhost:9001/item-set",
+              "host": [
+                "localhost"
+              ],
+              "port": "9001",
+              "path": [
+                "item-set"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "301da13d-830b-4da9-932b-82299834f57b"
+    },
+    {
+      "name": "test",
+      "id": "8e9d2005-8210-45b5-8612-61675ee5d44d",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "accept-language",
+            "value": "en-IN,en-GB;q=0.9,en-US;q=0.8,en;q=0.7"
+          },
+          {
+            "key": "priority",
+            "value": "u=1, i"
+          },
+          {
+            "key": "referer",
+            "value": "https://mybeesapp.com/category/64a903a92176053ba70b4487"
+          },
+          {
+            "key": "sec-fetch-mode",
+            "value": "cors"
+          },
+          {
+            "key": "sec-fetch-site",
+            "value": "same-origin"
+          },
+          {
+            "key": "traceparent",
+            "value": "00-8ec424d07916f380bba3db6fcc77aec9-a9b39daf17e8ebd2-01"
+          },
+          {
+            "key": "tracestate",
+            "value": "2754534@nr=0-1-1561743-534127036-a9b39daf17e8ebd2----1744374348685"
+          },
+          {
+            "key": "x-newrelic-id",
+            "value": "VQMBUFFXCxAFV1NSDwkAXlA="
+          },
+          {
+            "key": "Cookie",
+            "value": "country=US; language=en; REDUXPOC=91937898-4b88-48a8-ae7a-83532771f050; ajs_user_id=...etc..."
+          }
+        ],
+        "url": {
+          "raw": "https://mybeesapp.com/api/blocks/products_plp_deferred_list?locale=en_US&page=0&pageSize=60&sortBy=DEFAULT&filters=&noCache=0&term=&checkContract=true&currentSearchStoreName=ANHEUSER-BUSCH+INC&currentSearchStoreId=34920eeb-a048-44e4-ae9b-534bf41fdb3c&device=desktop&entityId=64a903a92176053ba70b4487&selectedPocAccount=91937898-4b88-48a8-ae7a-83532771f050&storeId=34920eeb-a048-44e4-ae9b-534bf41fdb3c",
+          "protocol": "https",
+          "host": [
+            "mybeesapp",
+            "com"
+          ],
+          "path": [
+            "api",
+            "blocks",
+            "products_plp_deferred_list"
+          ],
+          "query": [
+            {
+              "key": "locale",
+              "value": "en_US"
+            },
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "pageSize",
+              "value": "60"
+            },
+            {
+              "key": "sortBy",
+              "value": "DEFAULT"
+            },
+            {
+              "key": "filters",
+              "value": ""
+            },
+            {
+              "key": "noCache",
+              "value": "0"
+            },
+            {
+              "key": "term",
+              "value": ""
+            },
+            {
+              "key": "checkContract",
+              "value": "true"
+            },
+            {
+              "key": "currentSearchStoreName",
+              "value": "ANHEUSER-BUSCH+INC"
+            },
+            {
+              "key": "currentSearchStoreId",
+              "value": "34920eeb-a048-44e4-ae9b-534bf41fdb3c"
+            },
+            {
+              "key": "device",
+              "value": "desktop"
+            },
+            {
+              "key": "entityId",
+              "value": "64a903a92176053ba70b4487"
+            },
+            {
+              "key": "selectedPocAccount",
+              "value": "91937898-4b88-48a8-ae7a-83532771f050"
+            },
+            {
+              "key": "storeId",
+              "value": "34920eeb-a048-44e4-ae9b-534bf41fdb3c"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl \"https://mybeesapp.com/api/blocks/products_plp_deferred_list?locale=en_US&page=0&pageSize=60&sortBy=DEFAULT&filters=&noCache=0&term=&checkContract=true&currentSearchStoreName=ANHEUSER-BUSCH+INC&currentSearchStoreId=34920eeb-a048-44e4-ae9b-534bf41fdb3c&device=desktop&entityId=64a903a92176053ba70b4487&selectedPocAccount=91937898-4b88-48a8-ae7a-83532771f050&storeId=34920eeb-a048-44e4-ae9b-534bf41fdb3c\" \\\r\n  -H \"accept: */*\" \\\r\n  -H \"accept-language: en-IN,en-GB;q=0.9,en-US;q=0.8,en;q=0.7\" \\\r\n  -H \"priority: u=1, i\" \\\r\n  -H \"referer: https://mybeesapp.com/category/64a903a92176053ba70b4487\" \\\r\n  -H \"sec-fetch-mode: cors\" \\\r\n  -H \"sec-fetch-site: same-origin\" \\\r\n  -H \"traceparent: 00-8ec424d07916f380bba3db6fcc77aec9-a9b39daf17e8ebd2-01\" \\\r\n  -H \"tracestate: 2754534@nr=0-1-1561743-534127036-a9b39daf17e8ebd2----1744374348685\" \\\r\n  -H \"x-newrelic-id: VQMBUFFXCxAFV1NSDwkAXlA=\" \\\r\n  -b \"country=US; language=en; REDUXPOC=91937898-4b88-48a8-ae7a-83532771f050; ajs_user_id=...etc...\"\r\n"
+      },
+      "response": []
+    }
+  ]
+}

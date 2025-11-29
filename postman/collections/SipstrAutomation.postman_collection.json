@@ -1,0 +1,2771 @@
+{
+  "info": {
+    "_postman_id": "bfd121ec-d49f-4876-bb87-363fbd2fb95b",
+    "name": "SipstrAutomation",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "8268501",
+    "_collection_link": "https://evolotek.postman.co/workspace/My-Workspace~5dd4aff7-3537-4b77-85e7-55c11920c4a0/collection/8268501-bfd121ec-d49f-4876-bb87-363fbd2fb95b?action=share&source=collection_link&creator=8268501"
+  },
+  "item": [
+    {
+      "name": "Milestone1 Copy",
+      "item": [
+        {
+          "name": "1. Super Admin Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "1b2f5e5d-84b5-4eef-8745-e5a2a92fe5a7",
+                "exec": [
+                  "// let response = pm.response.json();\r",
+                  "\r",
+                  "// if (response.token) {\r",
+                  "//     let bearerToken = \"Bearer \" + response.token;\r",
+                  "//     pm.environment.set(\"ADMIN_AUTH_TOKEN\", bearerToken);\r",
+                  "//     console.log(\"Bearer token saved to environment variable: auth_token\");\r",
+                  "// } else {\r",
+                  "//     console.warn(\"Token not found in response.\");\r",
+                  "// }\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "id": "20707c7f-f9d6-4f19-900e-71ed11918a2c",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"identifier\": \"{{SUPER_ADMIN_IDENTIFIER}}\",\r\n  \"password\": \"{{SUPER_ADMIN_PASSWORD}}\",\r\n  \"roleName\": \"SUPER_ADMIN\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{HOST}}/auth/login",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/auth/login' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"email\": \"devops@evolotek.ai\",\r\n  \"password\": \"987654\"\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "2. Store Owner Sign Up",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "7b136aa8-3fde-4c45-80d4-c4c8cf7b9de7",
+                "exec": [
+                  "// Parse the response JSON\r",
+                  "let response = pm.response.json();\r",
+                  "\r",
+                  "// Save OTP if present\r",
+                  "if (response.otp) {\r",
+                  "    pm.environment.set(\"STORE1_VERIFICATION_OTP\", response.otp);\r",
+                  "    console.log(\"OTP saved:\", response.otp);\r",
+                  "} else {\r",
+                  "    console.warn(\"OTP not found in response.\");\r",
+                  "}\r",
+                  "\r",
+                  "// Save user identifier (email or mobileNumber)\r",
+                  "if (response.email) {\r",
+                  "    pm.environment.set(\"STORE1_USER_IDENTIFIER\", response.email);\r",
+                  "    console.log(\"Email saved as user_identifier:\", response.email);\r",
+                  "} else if (response.mobileNumber) {\r",
+                  "    pm.environment.set(\"STORE1_USER_IDENTIFIER\", response.mobileNumber);\r",
+                  "    console.log(\"Mobile number saved as user_identifier:\", response.mobileNumber);\r",
+                  "} else {\r",
+                  "    console.warn(\"No user identifier (email or mobileNumber) found.\");\r",
+                  "}\r",
+                  "\r",
+                  "setTimeout(() => {}, 30000)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "id": "45e44b11-295d-4653-ab71-13ea46dccc94",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"{{STORE1_USER_IDENTIFIER}}\",\r\n  \"password\": \"Asdf@12345\",\r\n  \"fullName\": \"Aman Store Owner\",\r\n  \"roleName\": \"STORE_OWNER\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{HOST}}/auth/signup",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "auth",
+                "signup"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/auth/signup' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"email\": \"aman.lalpuria@evolotek.ai\",\r\n  \"password\": \"Asdf@1234\",\r\n  \"fullName\": \"Aman Lalpuria\",\r\n  \"mobileNumber\": \"7030688664\",\r\n  \"roleEnum\": \"STORE_OWNER\"\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "3. Verify Store Owner",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "76b62f2e-bf47-4199-89c6-e3975491e332",
+                "exec": [
+                  "let response = pm.response.json();\r",
+                  "\r",
+                  "if (response.token) {\r",
+                  "    let bearerToken = \"Bearer \" + response.token;\r",
+                  "    pm.environment.set(\"STORE1_AUTH_TOKEN\", bearerToken);\r",
+                  "    console.log(\"Bearer token saved to environment variable: auth_token\");\r",
+                  "} else {\r",
+                  "    console.warn(\"Token not found in response.\");\r",
+                  "}\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "id": "271e77a2-2999-4352-98fe-663aedf6d665",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"identifier\": \"{{STORE1_USER_IDENTIFIER}}\",\r\n  \"otp\": \"{{STORE1_VERIFICATION_OTP}}\",\r\n  \"roleName\": \"STORE_OWNER\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{HOST}}/auth/otp/verify",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "auth",
+                "otp",
+                "verify"
+              ],
+              "query": [
+                {
+                  "key": "identifier",
+                  "value": "{{STORE1_USER_IDENTIFIER}}",
+                  "disabled": true
+                },
+                {
+                  "key": "otp",
+                  "value": "{{STORE1_VERIFICATION_OTP}}",
+                  "disabled": true
+                },
+                {
+                  "key": "roleName ",
+                  "value": "STORE_OWNER",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/auth/otp/verify?identifier=7030688664&otp=637252' \\\r\n  -H 'accept: */*' \\\r\n  -d ''"
+          },
+          "response": []
+        },
+        {
+          "name": "4. Change Password",
+          "id": "c4c28d48-58b0-42db-b8de-e5f4cf325258",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{STORE1_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"newPassword\": \"Asdf@1234\",\r\n  \"currentPassword\": \"Asdf@12345\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{HOST}}/users/change-password",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "users",
+                "change-password"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'PATCH' \\\r\n  'http://localhost:8080/users/change-password' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"currentPassword\": \"Asdf@4321\",\r\n  \"newPassword\": \"Asdf@4321\"\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "5. Register Store 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "86fdc917-e9b2-4593-9149-b117291cd8d6",
+                "exec": [
+                  "let response = pm.response.json();\r",
+                  "\r",
+                  "if (response.uuid) {\r",
+                  "    pm.environment.set(\"STORE1_UUID\", response.uuid);\r",
+                  "    console.log(\"STORE1_UUID: \", response.uuid);\r",
+                  "} else {\r",
+                  "    console.warn(\"STORE1_UUID does not found.\");\r",
+                  "}\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "id": "705f6cf1-a15e-4b83-9182-1f87458551bc",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{STORE1_AUTH_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "store",
+                  "value": "{\n  \"storeName\": \"Royal Wine Merchants\",\n  \"corporationName\": \"Royal Wine Merchants\",\n  \"ein\": 9007199254740991,\n  \"licenseNumber\": \"12345678901\",\n  \"description\": \"Royal Wine Merchants\",\n  \"storeEmail\": \"royalwine@gmail.com\",\n  \"storeContactNumber\": \"012342351235\",\n  \"address1\": \"13 S William St\",\n  \"city\": \"New York City\",\n  \"state\": \"New York\",\n  \"zipcode\": \"10004\",\n  \"country\": \"United States\",\n  \"liquorLicenseUrl\": \"/abc.pdf\",\n  \"weekendOpenTime\": \"12:00:05\",\n  \"weekendCloseTime\": \"23:59:05\",\n  \"weekDaysOpenTime\": \"00:00:01\",\n  \"weekDaysCloseTime\": \"23:59:00\",\n  \"holidayDates\": [\n    \"2025-07-06\"\n  ]\n}",
+                  "contentType": "application/json",
+                  "type": "text"
+                },
+                {
+                  "key": "liquorLicense",
+                  "type": "file",
+                  "src": "SIPSTR (1).png"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{HOST}}/stores",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "stores"
+              ]
+            },
+            "description": "Generated from cURL: curl --location 'http://localhost:8080/stores' \\\r\n--header 'accept: */*' \\\r\n--header 'Authorization: Bearer <your_token>' \\\r\n--form 'store={\"storeName\":\"Le French Wine Shop by Vin Sur Vingt\",\"corporationName\":\"Le French Wine Shop by Vin Sur Vingt\",\"ein\":9007199254740992,\"licenseNumber\":\"12345678902\",\"description\":\"Le French Wine Shop by Vin Sur Vingt\",\"storeEmail\":\"lefrenchwine@gmail.com\",\"storeContactNumber\":\"012342351236\",\"address1\":\"161 Amsterdam Ave\",\"city\":\"New York City\",\"state\":\"New York\",\"zipcode\":\"10023\",\"country\":\"United States\",\"liquorLicenseUrl\":\"/abcd.pdf\",\"weekendOpenTime\":\"12:27:05\",\"weekendCloseTime\":\"21:27:05\",\"weekDaysOpenTime\":\"10:27:05\",\"weekDaysCloseTime\":\"18:27:05\",\"holidayDates\":[\"2025-07-06\"]};type=application/json' \\\r\n--form 'liquorLicense=@\"/C:/Users/deepa/Downloads/email template.png\"'\r\n"
+          },
+          "response": []
+        },
+        {
+          "name": "6. Store1 Owner Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "1b2f5e5d-84b5-4eef-8745-e5a2a92fe5a7",
+                "exec": [
+                  "let response = pm.response.json();\r",
+                  "\r",
+                  "if (response.token) {\r",
+                  "    let bearerToken = \"Bearer \" + response.token;\r",
+                  "    pm.environment.set(\"STORE1_AUTH_TOKEN\", bearerToken);\r",
+                  "    console.log(\"Bearer token saved to environment variable: auth_token\");\r",
+                  "} else {\r",
+                  "    console.warn(\"Token not found in response.\");\r",
+                  "}\r",
+                  "if (response.refreshToken) {\r",
+                  "    let refreshToken = \"Bearer \" + response.refreshToken;\r",
+                  "    pm.environment.set(\"STORE1_REFRESH_TOKEN\", refreshToken);\r",
+                  "    console.log(\"Bearer token saved to environment variable: refresh_token\");\r",
+                  "} else {\r",
+                  "    console.warn(\"Refresh_token not found in response.\");\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "id": "fee08c11-4304-44f7-b3eb-31e0f569ea52",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"identifier\": \"aman.lalpuria@evolotek.ai\",\r\n  \"password\": \"Asdf@1234\",\r\n  \"roleName\": \"STORE_OWNER\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{HOST}}/auth/login",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/auth/login' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"email\": \"devops@evolotek.ai\",\r\n  \"password\": \"987654\"\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "7. Register Store 1 with Valid Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "86fdc917-e9b2-4593-9149-b117291cd8d6",
+                "exec": [
+                  "let response = pm.response.json();\r",
+                  "\r",
+                  "if (response.uuid) {\r",
+                  "    pm.environment.set(\"STORE1_UUID\", response.uuid);\r",
+                  "    console.log(\"STORE1_UUID: \", response.uuid);\r",
+                  "} else {\r",
+                  "    console.warn(\"STORE1_UUID does not found.\");\r",
+                  "}\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "id": "1660d237-6691-4037-a117-066087e713e4",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{STORE1_AUTH_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "store",
+                  "value": "{\n  \"storeName\": \"Royal Wine Merchants\",\n  \"corporationName\": \"Royal Wine Merchants\",\n  \"ein\": 9007199254740991,\n  \"licenseNumber\": \"12345678901\",\n  \"description\": \"Royal Wine Merchants\",\n  \"storeEmail\": \"royalwine@gmail.com\",\n  \"storeContactNumber\": \"012342351235\",\n  \"address1\": \"13 S William St\",\n  \"city\": \"New York City\",\n  \"state\": \"New York\",\n  \"zipcode\": \"10004\",\n  \"country\": \"United States\",\n  \"liquorLicenseUrl\": \"/abc.pdf\",\n  \"weekendOpenTime\": \"12:00:05\",\n  \"weekendCloseTime\": \"23:59:05\",\n  \"weekDaysOpenTime\": \"00:00:01\",\n  \"weekDaysCloseTime\": \"23:59:00\",\n  \"holidayDates\": [\n    \"2025-07-06\"\n  ]\n}",
+                  "contentType": "application/json",
+                  "type": "text"
+                },
+                {
+                  "key": "liquorLicense",
+                  "type": "file",
+                  "src": "SIPSTR (1).png"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{HOST}}/stores",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "stores"
+              ]
+            },
+            "description": "Generated from cURL: curl --location 'http://localhost:8080/stores' \\\r\n--header 'accept: */*' \\\r\n--header 'Authorization: Bearer <your_token>' \\\r\n--form 'store={\"storeName\":\"Le French Wine Shop by Vin Sur Vingt\",\"corporationName\":\"Le French Wine Shop by Vin Sur Vingt\",\"ein\":9007199254740992,\"licenseNumber\":\"12345678902\",\"description\":\"Le French Wine Shop by Vin Sur Vingt\",\"storeEmail\":\"lefrenchwine@gmail.com\",\"storeContactNumber\":\"012342351236\",\"address1\":\"161 Amsterdam Ave\",\"city\":\"New York City\",\"state\":\"New York\",\"zipcode\":\"10023\",\"country\":\"United States\",\"liquorLicenseUrl\":\"/abcd.pdf\",\"weekendOpenTime\":\"12:27:05\",\"weekendCloseTime\":\"21:27:05\",\"weekDaysOpenTime\":\"10:27:05\",\"weekDaysCloseTime\":\"18:27:05\",\"holidayDates\":[\"2025-07-06\"]};type=application/json' \\\r\n--form 'liquorLicense=@\"/C:/Users/deepa/Downloads/email template.png\"'\r\n"
+          },
+          "response": []
+        },
+        {
+          "name": "8. Store Owner Sign Up 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "daa47e90-2fdf-43e5-8507-925328041387",
+                "exec": [
+                  "// Parse the response JSON\r",
+                  "let response = pm.response.json();\r",
+                  "\r",
+                  "// Save OTP if present\r",
+                  "if (response.otp) {\r",
+                  "    pm.environment.set(\"STORE2_VERIFICATION_OTP\", response.otp);\r",
+                  "    console.log(\"OTP saved:\", response.otp);\r",
+                  "} else {\r",
+                  "    console.warn(\"OTP not found in response.\");\r",
+                  "}\r",
+                  "\r",
+                  "// Save user identifier (email or mobileNumber)\r",
+                  "if (response.email!=null) {\r",
+                  "    pm.environment.set(\"STORE2_USER_IDENTIFIER\", response.email);\r",
+                  "    console.log(\"Email saved as user_identifier:\", response.email);\r",
+                  "} else if (response.mobileNumber) {\r",
+                  "    pm.environment.set(\"STORE2_USER_IDENTIFIER\", response.mobileNumber);\r",
+                  "    console.log(\"Mobile number saved as user_identifier:\", response.mobileNumber);\r",
+                  "} else {\r",
+                  "    console.warn(\"No user identifier (email or mobileNumber) found.\");\r",
+                  "}\r",
+                  "\r",
+                  "setTimeout(() => {}, 30000)\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "id": "d0887a04-40b0-4aa5-a55b-0ef3a91c7011",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n//   \"email\": \"aman.lalpuria@evolotek.ai\",\r\n    \"mobileNumber\": \"7030688664\",\r\n  \"password\": \"Asdf@12345\",\r\n  \"fullName\": \"Aman Store Owner\",\r\n  \"roleName\": \"STORE_OWNER\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{HOST}}/auth/signup",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "auth",
+                "signup"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/auth/signup' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"email\": \"aman.lalpuria@evolotek.ai\",\r\n  \"password\": \"Asdf@1234\",\r\n  \"fullName\": \"Aman Lalpuria\",\r\n  \"mobileNumber\": \"7030688664\",\r\n  \"roleEnum\": \"STORE_OWNER\"\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "9. Verify Store Owner 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "76b62f2e-bf47-4199-89c6-e3975491e332",
+                "exec": [
+                  "let response = pm.response.json();\r",
+                  "\r",
+                  "if (response.token) {\r",
+                  "    let bearerToken = \"Bearer \" + response.token;\r",
+                  "    pm.environment.set(\"STORE2_AUTH_TOKEN\", bearerToken);\r",
+                  "    console.log(\"Bearer token saved to environment variable: auth_token\");\r",
+                  "} else {\r",
+                  "    console.warn(\"Token not found in response.\");\r",
+                  "}\r",
+                  "if (response.refreshToken) {\r",
+                  "    let refreshToken = \"Bearer \" + response.refreshToken;\r",
+                  "    pm.environment.set(\"STORE2_REFRESH_TOKEN\", refreshToken);\r",
+                  "    console.log(\"Bearer token saved to environment variable: refresh_token\");\r",
+                  "} else {\r",
+                  "    console.warn(\"Refresh_token not found in response.\");\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "id": "be4c78cb-ee29-45e8-9f29-74cac6ac69d9",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"identifier\": \"{{STORE2_USER_IDENTIFIER}}\",\r\n  \"otp\": \"{{STORE2_VERIFICATION_OTP}}\",\r\n  \"roleName\": \"STORE_OWNER\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{HOST}}/auth/otp/verify",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "auth",
+                "otp",
+                "verify"
+              ],
+              "query": [
+                {
+                  "key": "identifier",
+                  "value": "{{STORE2_USER_IDENTIFIER}}",
+                  "disabled": true
+                },
+                {
+                  "key": "otp",
+                  "value": "{{STORE2_VERIFICATION_OTP}}",
+                  "disabled": true
+                },
+                {
+                  "key": "roleName",
+                  "value": "STORE_OWNER",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/auth/otp/verify?identifier=7030688664&otp=637252' \\\r\n  -H 'accept: */*' \\\r\n  -d ''"
+          },
+          "response": []
+        },
+        {
+          "name": "10. Register Store 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "34d7fade-4be0-41a5-b01f-8a87b2af0b5a",
+                "exec": [
+                  "let response = pm.response.json();\r",
+                  "\r",
+                  "if (response.uuid) {\r",
+                  "    pm.environment.set(\"STORE2_UUID\", response.uuid);\r",
+                  "    console.log(\"STORE2_UUID: \", response.uuid);\r",
+                  "} else {\r",
+                  "    console.warn(\"STORE2_UUID does not found.\");\r",
+                  "}\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "id": "f38127e5-3144-43ac-bcb9-f754bc3711b9",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{STORE2_AUTH_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "store",
+                  "value": "{\n  \"storeName\": \"Le French Wine Shop by Vin Sur Vingt\",\n  \"corporationName\": \"Le French Wine Shop by Vin Sur Vingt\",\n  \"ein\": 9007199254740992,\n  \"licenseNumber\": \"12345678902\",\n  \"description\": \"Le French Wine Shop by Vin Sur Vingt\",\n  \"storeEmail\": \"lefrenchwine@gmail.com\",\n  \"storeContactNumber\": \"012342351236\",\n  \"address1\": \"161 Amsterdam Ave\",\n  \"city\": \"New York City\",\n  \"state\": \"New York\",\n  \"zipcode\": \"10023\",\n  \"country\": \"United States\",\n  \"liquorLicenseUrl\": \"/abcd.pdf\",\n  \"weekendOpenTime\": \"00:00:05\",\n  \"weekendCloseTime\": \"11:59:59\",\n  \"weekDaysOpenTime\": \"00:01:00\",\n  \"weekDaysCloseTime\": \"23:59:55\",\n  \"holidayDates\": [\n    \"2025-07-06\"\n  ]\n}",
+                  "contentType": "application/json",
+                  "type": "text"
+                },
+                {
+                  "key": "liquorLicense",
+                  "type": "file",
+                  "src": "SIPSTR (1).png"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{HOST}}/stores",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "stores"
+              ]
+            },
+            "description": "Generated from cURL: curl --location 'http://localhost:8080/stores' \\\r\n--header 'accept: */*' \\\r\n--header 'Authorization: Bearer <your_token>' \\\r\n--form 'store={\"storeName\":\"Le French Wine Shop by Vin Sur Vingt\",\"corporationName\":\"Le French Wine Shop by Vin Sur Vingt\",\"ein\":9007199254740992,\"licenseNumber\":\"12345678902\",\"description\":\"Le French Wine Shop by Vin Sur Vingt\",\"storeEmail\":\"lefrenchwine@gmail.com\",\"storeContactNumber\":\"012342351236\",\"address1\":\"161 Amsterdam Ave\",\"city\":\"New York City\",\"state\":\"New York\",\"zipcode\":\"10023\",\"country\":\"United States\",\"liquorLicenseUrl\":\"/abcd.pdf\",\"weekendOpenTime\":\"12:27:05\",\"weekendCloseTime\":\"21:27:05\",\"weekDaysOpenTime\":\"10:27:05\",\"weekDaysCloseTime\":\"18:27:05\",\"holidayDates\":[\"2025-07-06\"]};type=application/json' \\\r\n--form 'liquorLicense=@\"/C:/Users/deepa/Downloads/email template.png\"'\r\n"
+          },
+          "response": []
+        },
+        {
+          "name": "11. Search Products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "d32d80e0-119b-4bf9-82bb-4a79e4a45992",
+                "exec": [
+                  "let response = pm.response.json();\r",
+                  "let productIndex = 1;\r",
+                  "\r",
+                  "// First, clear all old environment variables\r",
+                  "Object.keys(pm.environment.toObject()).forEach(key => {\r",
+                  "    if (key.startsWith(\"PRODUCT_ID\") || key.startsWith(\"VARIANT_ID\")) {\r",
+                  "        pm.environment.unset(key);\r",
+                  "    }\r",
+                  "});\r",
+                  "\r",
+                  "response.content.forEach(product => {\r",
+                  "    let matchingVariants = product.variantsDTO.filter(variant =>\r",
+                  "        typeof variant.thumbnailImageUrl === 'string' && variant.thumbnailImageUrl.startsWith('http')\r",
+                  "    );\r",
+                  "\r",
+                  "    if (matchingVariants.length > 0) {\r",
+                  "        // Save productId\r",
+                  "        let productVarName = `PRODUCT_ID${productIndex}`;\r",
+                  "        pm.environment.set(productVarName, product.productId);\r",
+                  "        console.log(`${productVarName}: ${product.productId}`);\r",
+                  "\r",
+                  "        // Save each matching variantId under VARIANT_ID{productIndex}_{variantIndex}\r",
+                  "        matchingVariants.forEach((variant, variantIndex) => {\r",
+                  "            let variantVarName = `VARIANT_ID${productIndex}_${variantIndex + 1}`;\r",
+                  "            pm.environment.set(variantVarName, variant.variantId);\r",
+                  "            console.log(`${variantVarName}: ${variant.variantId}`);\r",
+                  "        });\r",
+                  "\r",
+                  "        productIndex++;\r",
+                  "    }\r",
+                  "});\r",
+                  "\r",
+                  "console.log(`Total matching products: ${productIndex - 1}`);\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "id": "a3fa9a59-4861-4e50-b3be-f991c9f60602",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{STORE1_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/products/search?query=LABATT&page=0&size=20&sort=ASC",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "products",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "LABATT"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                },
+                {
+                  "key": "sort",
+                  "value": "ASC"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/products/search?query=BLUE%20MOON%20OTHER&page=1073741824&size=1073741824&sort=%5B%22string%22%5D' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "12. Search Frequent Pick Products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "d32d80e0-119b-4bf9-82bb-4a79e4a45992",
+                "exec": [
+                  "let response = pm.response.json();\r",
+                  "let productIndex = 1;\r",
+                  "\r",
+                  "// Clear old environment variables\r",
+                  "Object.keys(pm.environment.toObject()).forEach(key => {\r",
+                  "    if (key.startsWith(\"PRODUCT_ID\") || key.startsWith(\"VARIANT_ID\")) {\r",
+                  "        pm.environment.unset(key);\r",
+                  "    }\r",
+                  "});\r",
+                  "\r",
+                  "response.content.forEach(product => {\r",
+                  "    if (product.categoryName === \"Cocktail(Ready to Drinks )\") {\r",
+                  "        let matchingVariants = product.variantsDTO.filter(variant =>\r",
+                  "            typeof variant.thumbnailImageUrl === 'string' &&\r",
+                  "            variant.thumbnailImageUrl.startsWith('http')\r",
+                  "        );\r",
+                  "\r",
+                  "        if (matchingVariants.length > 0) {\r",
+                  "            let productVar = `FREQUENCT_ORDER_PRODUCT_ID${productIndex}`;\r",
+                  "            pm.environment.set(productVar, product.productId);\r",
+                  "            console.log(`${productVar}: ${product.productId}`);\r",
+                  "\r",
+                  "            matchingVariants.forEach((variant, vIndex) => {\r",
+                  "                let variantVar = `FREQUENCT_ORDER_VARIANT_ID${productIndex}_${vIndex + 1}`;\r",
+                  "                pm.environment.set(variantVar, variant.variantId);\r",
+                  "                console.log(`${variantVar}: ${variant.variantId}`);\r",
+                  "            });\r",
+                  "\r",
+                  "            productIndex++;\r",
+                  "        }\r",
+                  "    }\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "id": "73fcdd65-a981-47d7-8f6e-f418da387b7f",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{STORE1_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/products/search?query=SMIRNOFF ICE&page=0&size=2&sort=ASC",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "products",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "SMIRNOFF ICE"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "2"
+                },
+                {
+                  "key": "sort",
+                  "value": "ASC"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/products/search?query=BLUE%20MOON%20OTHER&page=1073741824&size=1073741824&sort=%5B%22string%22%5D' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "13. Store2 Refresh Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "64e8257e-4f33-4dce-a85e-57884edd7ef3",
+                "exec": [
+                  "let response = pm.response.json();\r",
+                  "\r",
+                  "if (response.token) {\r",
+                  "    let bearerToken = \"Bearer \" + response.token;\r",
+                  "    pm.environment.set(\"STORE2_AUTH_TOKEN\", bearerToken);\r",
+                  "    console.log(\"Bearer token saved to environment variable: CUSTOMER_AUTH_TOKEN\");\r",
+                  "} else {\r",
+                  "    console.warn(\"Token not found in response.\");\r",
+                  "}\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "id": "89cbf8ea-69b9-4cb4-815f-78eafeaa5071",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{STORE2_REFRESH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/auth/refresh-token",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "auth",
+                "refresh-token"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/auth/refresh-token' \\\r\n  -H 'accept: */*' \\\r\n  -d ''"
+          },
+          "response": []
+        },
+        {
+          "name": "14. Search Frequent Pick Products2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "d32d80e0-119b-4bf9-82bb-4a79e4a45992",
+                "exec": [
+                  "let response = pm.response.json();\r",
+                  "let productIndex = 1;\r",
+                  "\r",
+                  "// Clear old environment variables\r",
+                  "Object.keys(pm.environment.toObject()).forEach(key => {\r",
+                  "    if (key.startsWith(\"PRODUCT_ID\") || key.startsWith(\"VARIANT_ID\")) {\r",
+                  "        pm.environment.unset(key);\r",
+                  "    }\r",
+                  "});\r",
+                  "\r",
+                  "response.content.forEach(product => {\r",
+                  "    if (product.categoryName === \"Snacks\") {\r",
+                  "        let matchingVariants = product.variantsDTO.filter(variant =>\r",
+                  "            typeof variant.thumbnailImageUrl === 'string' &&\r",
+                  "            variant.thumbnailImageUrl.startsWith('http')\r",
+                  "        );\r",
+                  "\r",
+                  "        if (matchingVariants.length > 0) {\r",
+                  "            let productVar = `FREQUENCT_ORDER_PRODUCT2_ID${productIndex}`;\r",
+                  "            pm.environment.set(productVar, product.productId);\r",
+                  "            console.log(`${productVar}: ${product.productId}`);\r",
+                  "\r",
+                  "            matchingVariants.forEach((variant, vIndex) => {\r",
+                  "                let variantVar = `FREQUENCT_ORDER_VARIANT2_ID${productIndex}_${vIndex + 1}`;\r",
+                  "                pm.environment.set(variantVar, variant.variantId);\r",
+                  "                console.log(`${variantVar}: ${variant.variantId}`);\r",
+                  "            });\r",
+                  "\r",
+                  "            productIndex++;\r",
+                  "        }\r",
+                  "    }\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "id": "caced5e6-0ac1-4daf-be0c-4728a58ec7f8",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{STORE1_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/products/search?query=Classic Potato Chips&page=0&size=2&sort=ASC",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "products",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "Classic Potato Chips"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "2"
+                },
+                {
+                  "key": "sort",
+                  "value": "ASC"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/products/search?query=BLUE%20MOON%20OTHER&page=1073741824&size=1073741824&sort=%5B%22string%22%5D' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "15. Add Store1 Item to Inventory",
+          "id": "1b2f5f3b-e2af-4d34-8c30-b6a20a1e612f",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{STORE1_AUTH_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"storeUUID\": \"{{STORE1_UUID}}\",\r\n    \"productInventory\": [\r\n        {\r\n            \"productId\": {{FREQUENCT_ORDER_PRODUCT_ID1}},\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": {{FREQUENCT_ORDER_VARIANT_ID1_1}},\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 10\r\n                },\r\n                {\r\n                    \"variantId\": {{FREQUENCT_ORDER_VARIANT_ID1_2}},\r\n                    \"quantity\": 17,\r\n                    \"customPrice\": 14\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": {{FREQUENCT_ORDER_PRODUCT2_ID1}},\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": {{FREQUENCT_ORDER_VARIANT2_ID1_1}},\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 10\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 17,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 32,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 16,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 31,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                },\r\n                {\r\n                    \"variantId\": 30,\r\n                    \"quantity\": 17,\r\n                    \"customPrice\": 47\r\n                },\r\n                {\r\n                    \"variantId\": 29,\r\n                    \"quantity\": 72,\r\n                    \"customPrice\": 23\r\n                },\r\n                {\r\n                    \"variantId\": 28,\r\n                    \"quantity\": 72,\r\n                    \"customPrice\": 23\r\n                },\r\n                {\r\n                    \"variantId\": 26,\r\n                    \"quantity\": 72,\r\n                    \"customPrice\": 23\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 15,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 25,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                },\r\n                {\r\n                    \"variantId\": 24,\r\n                    \"quantity\": 17,\r\n                    \"customPrice\": 47\r\n                },\r\n                {\r\n                    \"variantId\": 23,\r\n                    \"quantity\": 72,\r\n                    \"customPrice\": 23\r\n                },\r\n                {\r\n                    \"variantId\": 22,\r\n                    \"quantity\": 72,\r\n                    \"customPrice\": 23\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 14,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 21,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 13,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 20,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 12,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 19,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 8,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 15,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 7,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 12,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 5,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 10,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                },\r\n                {\r\n                    \"variantId\": 9,\r\n                    \"quantity\": 17,\r\n                    \"customPrice\": 47\r\n                },\r\n                {\r\n                    \"variantId\": 8,\r\n                    \"quantity\": 72,\r\n                    \"customPrice\": 23\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 4,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 7,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 3,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 6,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                },\r\n                {\r\n                    \"variantId\": 5,\r\n                    \"quantity\": 17,\r\n                    \"customPrice\": 47\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 2,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 4,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                },\r\n                {\r\n                    \"variantId\": 3,\r\n                    \"quantity\": 17,\r\n                    \"customPrice\": 47\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 1,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 2,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 799,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 448,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                },\r\n                {\r\n                    \"variantId\": 447,\r\n                    \"quantity\": 17,\r\n                    \"customPrice\": 47\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 454,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 1002,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                },\r\n                {\r\n                    \"variantId\": 1001,\r\n                    \"quantity\": 17,\r\n                    \"customPrice\": 47\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 457,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 472,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 502,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 69,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 486,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 60,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 489,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 65,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 799,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 49,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 491,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 446,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 501,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 658,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 494,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 649,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 497,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 653,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 492,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 646,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                },\r\n                {\r\n                    \"variantId\": 647,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 499,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 656,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 500,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 657,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 498,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 654,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 493,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 648,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 495,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 651,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 512,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 1037,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 456,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 1034,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 510,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 1036,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 800,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 1035,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 513,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 773,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 514,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 774,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 505,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 771,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 473,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 769,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 465,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 768,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 515,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 1038,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 508,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 772,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 503,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 770,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 458,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 766,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 506,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 659,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 479,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 530,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 476,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 527,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 481,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 533,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 469,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 520,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 461,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 513,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 472,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 524,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                },\r\n                {\r\n                    \"variantId\": 53,\r\n                    \"quantity\": 17,\r\n                    \"customPrice\": 47\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 471,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 522,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 483,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 534,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{HOST}}/stores-inventory/products",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "stores-inventory",
+                "products"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/stores-inventory/{storeId}/products' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Authorization: Bearer DD' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"storeId\": 9007199254740991,\r\n  \"productInventory\": [\r\n    {\r\n      \"productId\": 9007199254740991,\r\n      \"variants\": [\r\n        {\r\n          \"variantId\": 9007199254740991,\r\n          \"quantity\": 1073741824,\r\n          \"customPrice\": 9007199254740991\r\n        }\r\n      ]\r\n    }\r\n  ]\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "16. Add Store2 Item to Inventory",
+          "id": "006087fd-bc2f-4209-b98b-39782336ea04",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{STORE2_AUTH_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"storeUUID\": \"{{STORE2_UUID}}\",\r\n    \"productInventory\": [\r\n        {\r\n            \"productId\": {{FREQUENCT_ORDER_PRODUCT_ID1}},\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": {{FREQUENCT_ORDER_VARIANT_ID1_1}},\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 10\r\n                },\r\n                {\r\n                    \"variantId\": {{FREQUENCT_ORDER_VARIANT_ID1_2}},\r\n                    \"quantity\": 17,\r\n                    \"customPrice\": 14\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": {{FREQUENCT_ORDER_PRODUCT2_ID1}},\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": {{FREQUENCT_ORDER_VARIANT2_ID1_1}},\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 10\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 17,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 32,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 16,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 31,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                },\r\n                {\r\n                    \"variantId\": 30,\r\n                    \"quantity\": 17,\r\n                    \"customPrice\": 47\r\n                },\r\n                {\r\n                    \"variantId\": 29,\r\n                    \"quantity\": 72,\r\n                    \"customPrice\": 23\r\n                },\r\n                {\r\n                    \"variantId\": 28,\r\n                    \"quantity\": 72,\r\n                    \"customPrice\": 23\r\n                },\r\n                {\r\n                    \"variantId\": 26,\r\n                    \"quantity\": 72,\r\n                    \"customPrice\": 23\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 15,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 25,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                },\r\n                {\r\n                    \"variantId\": 24,\r\n                    \"quantity\": 17,\r\n                    \"customPrice\": 47\r\n                },\r\n                {\r\n                    \"variantId\": 23,\r\n                    \"quantity\": 72,\r\n                    \"customPrice\": 23\r\n                },\r\n                {\r\n                    \"variantId\": 22,\r\n                    \"quantity\": 72,\r\n                    \"customPrice\": 23\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 14,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 21,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 13,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 20,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 12,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 19,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 8,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 15,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 7,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 12,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 5,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 10,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                },\r\n                {\r\n                    \"variantId\": 9,\r\n                    \"quantity\": 17,\r\n                    \"customPrice\": 47\r\n                },\r\n                {\r\n                    \"variantId\": 8,\r\n                    \"quantity\": 72,\r\n                    \"customPrice\": 23\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 4,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 7,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 3,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 6,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                },\r\n                {\r\n                    \"variantId\": 5,\r\n                    \"quantity\": 17,\r\n                    \"customPrice\": 47\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 2,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 4,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                },\r\n                {\r\n                    \"variantId\": 3,\r\n                    \"quantity\": 17,\r\n                    \"customPrice\": 47\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 1,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 2,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 799,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 448,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                },\r\n                {\r\n                    \"variantId\": 447,\r\n                    \"quantity\": 17,\r\n                    \"customPrice\": 47\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 454,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 1002,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                },\r\n                {\r\n                    \"variantId\": 1001,\r\n                    \"quantity\": 17,\r\n                    \"customPrice\": 47\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 457,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 472,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 502,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 69,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 486,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 60,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 489,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 65,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 799,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 49,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 491,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 446,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 501,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 658,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 494,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 649,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 497,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 653,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 492,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 646,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                },\r\n                {\r\n                    \"variantId\": 647,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 499,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 656,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 500,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 657,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 498,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 654,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 493,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 648,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 495,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 651,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 512,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 1037,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 456,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 1034,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 510,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 1036,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 800,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 1035,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 513,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 773,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 514,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 774,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 505,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 771,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 473,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 769,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 465,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 768,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 515,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 1038,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 508,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 772,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 503,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 770,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 458,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 766,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 506,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 659,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 479,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 530,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 476,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 527,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 481,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 533,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 469,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 520,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 461,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 513,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 472,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 524,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                },\r\n                {\r\n                    \"variantId\": 53,\r\n                    \"quantity\": 17,\r\n                    \"customPrice\": 47\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 471,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 522,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"productId\": 483,\r\n            \"variants\": [\r\n                {\r\n                    \"variantId\": 534,\r\n                    \"quantity\": 37,\r\n                    \"customPrice\": 32\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{HOST}}/stores-inventory/products",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "stores-inventory",
+                "products"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/stores-inventory/{storeId}/products' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Authorization: Bearer DD' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"storeId\": 9007199254740991,\r\n  \"productInventory\": [\r\n    {\r\n      \"productId\": 9007199254740991,\r\n      \"variants\": [\r\n        {\r\n          \"variantId\": 9007199254740991,\r\n          \"quantity\": 1073741824,\r\n          \"customPrice\": 9007199254740991\r\n        }\r\n      ]\r\n    }\r\n  ]\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "17. Get Store Inventory2",
+          "id": "eb19d9f2-1050-48b1-a186-c91ad6a4b27f",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{STORE2_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/stores-inventory/{{STORE2_UUID}}/products?page=0&size=10",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "stores-inventory",
+                "{{STORE2_UUID}}",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/stores-inventory/f3539e20-bed8-47a3-94c5-c9edbdb32048/products?page=0&size=10' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "18. Get Store Inventory1",
+          "id": "60879e83-e89a-424f-a814-cf39816995a5",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{STORE1_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/stores-inventory/{{STORE1_UUID}}/products?page=0&size=10",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "stores-inventory",
+                "{{STORE1_UUID}}",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/stores-inventory/f3539e20-bed8-47a3-94c5-c9edbdb32048/products?page=0&size=10' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "19. Customer Sign Up",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "7b136aa8-3fde-4c45-80d4-c4c8cf7b9de7",
+                "exec": [
+                  "// Parse the response JSON\r",
+                  "let response = pm.response.json();\r",
+                  "\r",
+                  "// Save OTP if present\r",
+                  "if (response.otp) {\r",
+                  "    pm.environment.set(\"CUSTOMER_VERIFICATIO_OTP\", response.otp);\r",
+                  "    console.log(\"OTP saved:\", response.otp);\r",
+                  "} else {\r",
+                  "    console.warn(\"OTP not found in response.\");\r",
+                  "}\r",
+                  "\r",
+                  "// Save user identifier (email or mobileNumber)\r",
+                  "if (response.email) {\r",
+                  "    pm.environment.set(\"CUSTOMER_USER_IDENTIFIER\", response.email);\r",
+                  "    console.log(\"Email saved as user_identifier:\", response.email);\r",
+                  "} else if (response.mobileNumber) {\r",
+                  "    pm.environment.set(\"CUSTOMER_USER_IDENTIFIER\", response.mobileNumber);\r",
+                  "    console.log(\"Mobile number saved as user_identifier:\", response.mobileNumber);\r",
+                  "} else {\r",
+                  "    console.warn(\"No user identifier (email or mobileNumber) found.\");\r",
+                  "}\r",
+                  "\r",
+                  "setTimeout(() => {}, 30000)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "id": "d851b527-64e1-4562-a3e2-41c75f707eb1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"AMAN.LALPURIA@EVOLOTEK.AI\",\r\n  \"password\": \"Asdf@12345\",\r\n  \"fullName\": \"Aman Lalpuria\",\r\n  \"mobileNumber\": \"7030688664\",\r\n  \"dob\": \"1997-07-07\",\r\n  \"roleName\": \"CUSTOMER\"\r\n  \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{HOST}}/auth/signup",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "auth",
+                "signup"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/auth/signup' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"email\": \"aman.lalpuria@evolotek.ai\",\r\n  \"password\": \"Asdf@1234\",\r\n  \"fullName\": \"Aman Lalpuria\",\r\n  \"mobileNumber\": \"7030688664\",\r\n  \"roleEnum\": \"STORE_OWNER\"\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "20. Verify Customer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "76b62f2e-bf47-4199-89c6-e3975491e332",
+                "exec": [
+                  "let response = pm.response.json();\r",
+                  "\r",
+                  "if (response.token) {\r",
+                  "    let bearerToken = \"Bearer \" + response.token;\r",
+                  "    pm.environment.set(\"CUSTOMER_AUTH_TOKEN\", bearerToken);\r",
+                  "    console.log(\"Bearer token saved to environment variable: auth_token\");\r",
+                  "} else {\r",
+                  "    console.warn(\"Token not found in response.\");\r",
+                  "}\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "id": "fb74564e-35e0-4f5b-8af2-1b07c29ffd1f",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"identifier\": \"{{CUSTOMER_USER_IDENTIFIER}}\",\r\n  \"otp\": \"{{CUSTOMER_VERIFICATIO_OTP}}\",\r\n  \"roleName\": \"CUSTOMER\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{HOST}}/auth/otp/verify",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "auth",
+                "otp",
+                "verify"
+              ],
+              "query": [
+                {
+                  "key": "identifier",
+                  "value": "{{CUSTOMER_USER_IDENTIFIER}}",
+                  "disabled": true
+                },
+                {
+                  "key": "otp",
+                  "value": "{{CUSTOMER_VERIFICATIO_OTP}}",
+                  "disabled": true
+                },
+                {
+                  "key": "roleName ",
+                  "value": "CUSTOMER",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/auth/otp/verify?identifier=7030688664&otp=637252' \\\r\n  -H 'accept: */*' \\\r\n  -d ''"
+          },
+          "response": []
+        },
+        {
+          "name": "21. Add New Address",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "da536346-3ff8-4672-9279-b23cd9a4e4ad",
+                "exec": [
+                  "let response = pm.response.json();\r",
+                  "\r",
+                  "if (response.data) {\r",
+                  "    pm.environment.set(\"CUSTOMER_ADDRESS_UUID\", response.data);\r",
+                  "    console.log(\"Address ID saved to environment variable: CUSTOMER_ADDRESS_UUID\");\r",
+                  "} else {\r",
+                  "    console.warn(\"CUSTOMER_ADDRESS_UUID not found in response.\");\r",
+                  "}\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "id": "5a7479bf-ae17-4929-ad3a-9ae960efd7fa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{CUSTOMER_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"addressType\": \"Home\",\r\n  \"address1\": \"286 5th Ave\",\r\n//   \"address2\": \"string\",\r\n  \"city\": \"New York City\",\r\n  \"state\": \"New York\",\r\n  \"zipcode\": \"10001\",\r\n//   \"borough\": \"string\",\r\n  \"country\": \"United States\",\r\n//   \"nearestSubway\": \"string\",\r\n  \"buildingAccessInstructions\": \"Ring the bell\",\r\n  \"deliveryNotes\": \"Knock the door once\",\r\n  \"mobileNumber\": \"9414005130\",\r\n  \"isDefault\": true\r\n//   \"latitude\": 0,\r\n//   \"longitude\": 0\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{HOST}}/addresses/user",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "addresses",
+                "user"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/addresses/user' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"addressType\": \"string\",\r\n  \"address1\": \"string\",\r\n  \"address2\": \"string\",\r\n  \"city\": \"string\",\r\n  \"state\": \"string\",\r\n  \"zipcode\": \"string\",\r\n  \"borough\": \"string\",\r\n  \"country\": \"string\",\r\n  \"nearestSubway\": \"string\",\r\n  \"buildingAccessInstructions\": \"string\",\r\n  \"deliveryNotes\": \"string\",\r\n  \"isDefault\": true,\r\n  \"latitude\": 0,\r\n  \"longitude\": 0\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "22. Update User Profile",
+          "id": "11c65a43-3be4-44de-be6e-ceda7ba0baf8",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{CUSTOMER_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"fullName\": \"Aman Lalpuria\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{HOST}}/users/me/update",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "users",
+                "me",
+                "update"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'PATCH' \\\r\n  'http://localhost:8080/users/me/update' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"fullName\": \"Aman Customer\"\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "23. Get User Profile",
+          "id": "2e0122a1-1f52-43d4-9dca-98b01000cee2",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{CUSTOMER_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/users/me",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "users",
+                "me"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/users/me' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "24. Near By Store Products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "f3cfdaad-2644-45c7-a7e1-d8cad132747d",
+                "exec": [
+                  "let response = pm.response.json();\r",
+                  "\r",
+                  "if (response.content && response.content.length >= 2) {\r",
+                  "    pm.environment.set(\"StoreInventoryID1\", response.content[0].storeInventoryID);\r",
+                  "    pm.environment.set(\"StoreInventoryID2\", response.content[9].storeInventoryID);\r",
+                  "    pm.environment.set(\"CUSTOMER_FAVOURITE\", response.content[8].productId);\r",
+                  "    \r",
+                  "    console.log(\"Extracted StoreInventoryID1:\", response.content[0].storeInventoryID);\r",
+                  "    console.log(\"Extracted StoreInventoryID2:\", response.content[9].storeInventoryID);\r",
+                  "} else {\r",
+                  "    console.warn(\"Less than 2 items in content array. Cannot extract StoreInventoryID1 and StoreInventoryID2.\");\r",
+                  "}\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "id": "985c9c7d-a893-4e6f-944e-9c771e035633",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{CUSTOMER_AUTH_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/stores-inventory/nearby?latitude=40.7579365&longitude=-74.0093473&radiusKm=6&page=0&size=100",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "stores-inventory",
+                "nearby"
+              ],
+              "query": [
+                {
+                  "key": "latitude",
+                  "value": "40.7579365"
+                },
+                {
+                  "key": "longitude",
+                  "value": "-74.0093473"
+                },
+                {
+                  "key": "radiusKm",
+                  "value": "6"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "100"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/stores-inventory/nearby?latitude=40.7579365&longitude=-74.0093473&radiusKm=3&page=0&size=10' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Authorization: Bearer DD'"
+          },
+          "response": []
+        },
+        {
+          "name": "25. Add Favourites",
+          "id": "9727e245-db87-4fe8-aaab-71a57c9b7fff",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{CUSTOMER_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/favourites/{{CUSTOMER_FAVOURITE}}",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "favourites",
+                "{{CUSTOMER_FAVOURITE}}"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/favourites/2' \\\r\n  -H 'accept: */*' \\\r\n  -d ''"
+          },
+          "response": []
+        },
+        {
+          "name": "26. Search Products with flags",
+          "id": "e4886b5a-d222-4cd4-9d26-6cc6b96b8e2f",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{CUSTOMER_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"latitude\": 40.7579365,\r\n  \"longitude\": -74.0093473,\r\n  \"radiusKm\": 6,\r\n  \"limit\": 0\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{HOST}}/products/customer/search?query=ANGRY ORCHARD&page=0&size=2&sort=ASC",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "products",
+                "customer",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "ANGRY ORCHARD"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "2"
+                },
+                {
+                  "key": "sort",
+                  "value": "ASC"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/products/search?query=beer&page=1073741824&size=1073741824&sort=%5B%22string%22%5D' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"latitude\": 0,\r\n  \"longitude\": 0,\r\n  \"radiusKm\": 0.1,\r\n  \"limit\": 1073741824\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "27.  Add to Cart item 1",
+          "id": "f0d48944-845c-488e-a769-eba5333c5f23",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{CUSTOMER_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"storeInventoryId\": {{StoreInventoryID1}},\r\n  \"quantity\": 1\r\n//   \"specialInstructions\": \"string\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{HOST}}/cart/add-item",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "cart",
+                "add-item"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/cart/add-item' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"storeInventoryId\": 3,\r\n  \"quantity\": 2 ,\r\n  \"specialInstructions\": \"string\"\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "28. Add to Cart item 2",
+          "id": "f10452ce-5837-44de-bd86-fe4ccf6b2f71",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{CUSTOMER_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"storeInventoryId\": {{StoreInventoryID2}},\r\n  \"quantity\": 4\r\n//   \"specialInstructions\": \"string\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{HOST}}/cart/add-item",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "cart",
+                "add-item"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/cart/add-item' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"storeInventoryId\": 3,\r\n  \"quantity\": 2 ,\r\n  \"specialInstructions\": \"string\"\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "29. Get Cart",
+          "id": "38d3ab28-6ee4-43a0-a8b5-fa4667248ff8",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{CUSTOMER_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/cart",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "cart"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/cart' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "30. Get Cart Recommendation",
+          "id": "b5ec9335-c0bb-4286-9b24-05a73f6006c8",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{CUSTOMER_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/cart/recommendations?page=0&size=10&latitude=40.7579365&longitude=-74.0093473&radiusKm=6",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "cart",
+                "recommendations"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                },
+                {
+                  "key": "limit",
+                  "value": "1073741824",
+                  "disabled": true
+                },
+                {
+                  "key": "latitude",
+                  "value": "40.7579365"
+                },
+                {
+                  "key": "longitude",
+                  "value": "-74.0093473"
+                },
+                {
+                  "key": "radiusKm",
+                  "value": "6"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/cart/recommendations?page=0&size=10&latitude=0&longitude=0&radiusKm=0.1&limit=1073741824' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "31. Create Order",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "37275c61-a541-484e-9348-9c12396ccff5",
+                "exec": [
+                  "let response = pm.response.json();\r",
+                  "\r",
+                  "if (response.orderUuid) {\r",
+                  "    pm.environment.set(\"ORDER_UUID\", response.orderUuid);\r",
+                  "    console.log(\"Address ID saved to environment variable: ORDER_UUID\");\r",
+                  "} else {\r",
+                  "    console.warn(\"ORDER_UUID not found in response.\");\r",
+                  "}\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "id": "30be8c87-ab63-4ac3-babd-d22cd880f316",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{CUSTOMER_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"addressUuid\": \"{{CUSTOMER_ADDRESS_UUID}}\",\r\n  \"isScheduled\": false,\r\n//   \"scheduledTime\": \"2025-06-17T18:30:00\",\r\n//   \"tipAmount\": 5,\r\n  \"tipPercentage\": 10,\r\n  \"specialInstructions\": \"Leave at the door. Ring bell once.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{HOST}}/orders/create",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "orders",
+                "create"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/orders/create' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"addressId\": 9007199254740991,\r\n  \"isScheduled\": true,\r\n  \"scheduledTime\": \"2025-05-22T20:13:15.343Z\",\r\n  \"tip\": 0\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "32. Get Orders",
+          "id": "31c4fba3-8f22-4d2b-8fda-f703b816677f",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{CUSTOMER_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/orders/customer",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "orders",
+                "customer"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/orders/customer' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "33. Order Status(Tracker Custoemr)",
+          "id": "5c40053b-599b-459e-be12-be6133ebf0b3",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{CUSTOMER_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/orders/track?orderShortId={{ORDER_UUID}}",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "orders",
+                "track"
+              ],
+              "query": [
+                {
+                  "key": "orderShortId",
+                  "value": "{{ORDER_UUID}}"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/orders/track?orderUuid=3fa85f64-5717-4562-b3fc-2c963f66afa6' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "Vendor Dashboard Received Store",
+          "id": "af43e546-b148-47d8-a692-3f69fb854622",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{STORE2_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/vendor?status=CREATED",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "vendor"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "CREATED"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/vendor?status=CREATED' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "VendorWeeklyReport",
+          "id": "ddc3a311-62f1-428d-afb4-22dc539297b5",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{STORE2_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/vendor/report/weekly",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "vendor",
+                "report",
+                "weekly"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/vendor?status=CREATED' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "34. Order Status Update",
+          "id": "3316ab99-e0dc-4070-b24f-f4b6919a2156",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{STORE2_AUTH_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"orderShortId\": \"{{ORDER_UUID}}\",\r\n  \"newStatus\": \"ACCEPTED_BY_STORE\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{HOST}}/orders/update-status",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "orders",
+                "update-status"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'PUT' \\\r\n  'http://localhost:8080/orders/update-status' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJhY2NvdW50U3RhdHVzIjoiQUNUSVZFIiwicm9sZSI6IlNUT1JFX09XTkVSIiwidXVpZCI6IjAzMzZjMjM3LTZhZDYtNDcxYy04YzNhLWI4OGNlOTQ3ZWRhNyIsImVtYWlsIjoiYW1hbi5sYWxwdXJpYUBldm9sb3Rlay5haSIsInN1YiI6ImFtYW4ubGFscHVyaWFAZXZvbG90ZWsuYWkiLCJpYXQiOjE3NDkxNTM2NjcsImV4cCI6MTc0OTE1NzI2N30.oY5KI7zHNVIOGX8m-mL0lgf8v2HQwNlMbyFeUZRhlO8' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"orderUuid\": \"816b1727-ec7f-4dce-b76a-111e4c90b2c7\",\r\n  \"newStatus\": \"ACCEPTED_BY_STORE\"\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "35. Order Track Status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "0952164e-ba45-412c-b457-cb2f054a7872",
+                "exec": [
+                  "// Parse the response JSON\r",
+                  "let response = pm.response.json();\r",
+                  "\r",
+                  "// Save deliveryOtp if present\r",
+                  "if (response.deliveryOtp) {\r",
+                  "    pm.environment.set(\"DELIVERY_OTP\", response.deliveryOtp);\r",
+                  "    console.log(\"OTP saved:\", response.deliveryOtp);\r",
+                  "} else {\r",
+                  "    console.warn(\"deliveryOtp not found in response.\");\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "id": "7e9326ab-328d-4774-b0ff-c2eb0f00cb30",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{CUSTOMER_AUTH_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/orders/track?orderShortId={{ORDER_UUID}}",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "orders",
+                "track"
+              ],
+              "query": [
+                {
+                  "key": "orderShortId",
+                  "value": "{{ORDER_UUID}}"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/orders/track?orderUuid=816b1727-ec7f-4dce-b76a-111e4c90b2c7' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJhY2NvdW50U3RhdHVzIjoiQUNUSVZFIiwicm9sZSI6IlNUT1JFX09XTkVSIiwidXVpZCI6IjAzMzZjMjM3LTZhZDYtNDcxYy04YzNhLWI4OGNlOTQ3ZWRhNyIsImVtYWlsIjoiYW1hbi5sYWxwdXJpYUBldm9sb3Rlay5haSIsInN1YiI6ImFtYW4ubGFscHVyaWFAZXZvbG90ZWsuYWkiLCJpYXQiOjE3NDkxNTM2NjcsImV4cCI6MTc0OTE1NzI2N30.oY5KI7zHNVIOGX8m-mL0lgf8v2HQwNlMbyFeUZRhlO8'"
+          },
+          "response": []
+        },
+        {
+          "name": "Vendor Dashboard ACCEPTED_BY_STORE Store",
+          "id": "c4a15796-e120-44de-835e-47d41d95d3ba",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{STORE2_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/vendor?status=ACCEPTED_BY_STORE",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "vendor"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "ACCEPTED_BY_STORE"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/vendor?status=CREATED' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "36. Add Delivery Person to Store",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "7d4431f5-1975-4ec7-868c-31003592cb0a",
+                "exec": [
+                  "// Parse the response JSON\r",
+                  "let response = pm.response.json();\r",
+                  "\r",
+                  "// Save OTP if present\r",
+                  "if (response.otp) {\r",
+                  "    pm.environment.set(\"DELIVERY_PERSON_VERIFICATION_OTP\", response.otp);\r",
+                  "    console.log(\"OTP saved:\", response.otp);\r",
+                  "} else {\r",
+                  "    console.warn(\"OTP not found in response.\");\r",
+                  "}\r",
+                  "\r",
+                  "// Save user identifier (email or mobileNumber)\r",
+                  "if (response.email) {\r",
+                  "    pm.environment.set(\"DELIVERY_PERSON_USER_IDENTIFIER\", response.email);\r",
+                  "    console.log(\"Email saved as user_identifier:\", response.email);\r",
+                  "} else if (response.mobileNumber) {\r",
+                  "    pm.environment.set(\"DELIVERY_PERSON_USER_IDENTIFIER\", response.mobileNumber);\r",
+                  "    console.log(\"Mobile number saved as user_identifier:\", response.mobileNumber);\r",
+                  "} else {\r",
+                  "    console.warn(\"No user identifier (email or mobileNumber) found.\");\r",
+                  "}\r",
+                  "\r",
+                  "// setTimeout(() => {}, 60000)"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "id": "861fd795-9fff-4fed-ba24-849dd21a392d",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{STORE2_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"aman.lalpuria@evolotek.ai\",\r\n  \"password\": \"ASdf@1234\",\r\n  \"fullName\": \"Aman Delivery Person\",\r\n  \"mobileNumber\": \"6536100217\",\r\n  \"roleName\": \"DELIVERY_PERSON\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{HOST}}/stores/{{STORE2_UUID}}/employees",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "stores",
+                "{{STORE2_UUID}}",
+                "employees"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/stores/7736b829-a2fc-4052-b05b-ab6b87e69863/employees' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"email\": \"string\",\r\n  \"password\": \"string\",\r\n  \"fullName\": \"string\",\r\n  \"mobileNumber\": \"6536100217\",\r\n  \"roleName\": \"string\"\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "37. Get Employee related to Store2",
+          "id": "c4f50d8b-12f2-4a14-bc9b-1034de009d49",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{STORE2_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/stores/{{STORE2_UUID}}/employees",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "stores",
+                "{{STORE2_UUID}}",
+                "employees"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/stores/7736b829-a2fc-4052-b05b-ab6b87e69863/employees' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "38. Get Employee related to Store1",
+          "id": "4a7824dd-8d64-4481-b3fb-f289676c1c58",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{STORE2_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/stores/{{STORE2_UUID}}/employees",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "stores",
+                "{{STORE2_UUID}}",
+                "employees"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/stores/7736b829-a2fc-4052-b05b-ab6b87e69863/employees' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "39. Delivery Person Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "1b2f5e5d-84b5-4eef-8745-e5a2a92fe5a7",
+                "exec": [
+                  "let response = pm.response.json();\r",
+                  "\r",
+                  "if (response.token) {\r",
+                  "    let bearerToken = \"Bearer \" + response.token;\r",
+                  "    pm.environment.set(\"DELIVERY_PRESON_AUTH_TOKEN\", bearerToken);\r",
+                  "    console.log(\"Bearer token saved to environment variable: auth_token\");\r",
+                  "} else {\r",
+                  "    console.warn(\"Token not found in response.\");\r",
+                  "}\r",
+                  "if (response.refreshToken) {\r",
+                  "    let refreshToken = \"Bearer \" + response.refreshToken;\r",
+                  "    pm.environment.set(\"DELIVERY_PRESON_REFRESH_TOKEN\", refreshToken);\r",
+                  "    console.log(\"Bearer token saved to environment variable: refresh_token\");\r",
+                  "} else {\r",
+                  "    console.warn(\"Refresh_token not found in response.\");\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "id": "615e76e9-918d-4eaf-9496-0637e567bd01",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"identifier\": \"{{DELIVERY_PERSON_USER_IDENTIFIER}}\",\r\n  \"password\": \"ASdf@1234\",\r\n  \"roleName\": \"DELIVERY_PERSON\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{HOST}}/auth/login",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/auth/login' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"email\": \"devops@evolotek.ai\",\r\n  \"password\": \"987654\"\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "40. Delivery Partner Assign(QR Scan)",
+          "id": "d8d4f787-43e4-4374-a929-84192282051c",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{DELIVERY_PRESON_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/delivery-partners/assign/{{ORDER_UUID}}",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "delivery-partners",
+                "assign",
+                "{{ORDER_UUID}}"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/delivery-partners/assign/12344325234' \\\r\n  -H 'accept: */*' \\\r\n  -d ''"
+          },
+          "response": []
+        },
+        {
+          "name": "Vendor Dashboard READY_TO_PICKUP Store",
+          "id": "63ac38d2-f4f0-4b5c-a20a-5cc4d532e9c4",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{STORE2_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/vendor?status=READY_TO_PICKUP",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "vendor"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "READY_TO_PICKUP"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/vendor?status=CREATED' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "41. Delivery Partner CurrentOrder Details",
+          "id": "88c478b4-7933-43cd-bd4d-0ac373627c02",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{DELIVERY_PRESON_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/delivery-partners/orders/{{ORDER_UUID}}",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "delivery-partners",
+                "orders",
+                "{{ORDER_UUID}}"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/delivery-partners/orders/afsadf' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "42. Mark Order Delivered",
+          "id": "41cdb302-7ded-4920-b5bc-7b9383349e3a",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{DELIVERY_PRESON_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "proofImage",
+                  "type": "file",
+                  "src": "SIPSTR (1).png"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{HOST}}/orders/delivered/{{ORDER_UUID}}?otp={{DELIVERY_OTP}}",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "orders",
+                "delivered",
+                "{{ORDER_UUID}}"
+              ],
+              "query": [
+                {
+                  "key": "otp",
+                  "value": "{{DELIVERY_OTP}}"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/orders/delivered/12345621?otp=21345' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"proofImage\": \"f.jpeg\"\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "43. Sipstr Rating",
+          "id": "c6033513-e516-48af-837c-3204e567ebeb",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{CUSTOMER_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"rating\": 4,\r\n  \"feedback\": \"Ok\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{HOST}}/ratings",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "ratings"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/ratings' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"rating\": 1,\r\n  \"feedback\": \"Ok\"\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "44. Get Sipstr Rating",
+          "id": "f5597e2d-7470-4a9b-92c8-9772b83eee0e",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{CUSTOMER_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/ratings",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "ratings"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/ratings' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "45. Delivery Partner Earning",
+          "id": "9f1c88e2-bf06-4aac-9853-ee4861718588",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{DELIVERY_PRESON_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/delivery-partners/earnings?from=2025-06-23&to=2025-06-25&page=0&size=10",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "delivery-partners",
+                "earnings"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2025-06-23"
+                },
+                {
+                  "key": "to",
+                  "value": "2025-06-25"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/delivery-partners/earnings?from=2025-06-23&to=2025-06-25&page=0&size=10' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "46. Delivery Partner Active Orders",
+          "id": "e4372c00-a190-4ade-91e9-67c2098c564c",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{DELIVERY_PRESON_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/delivery-partners/orders?status=active&page=0&size=10",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "delivery-partners",
+                "orders"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "active"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/delivery-partners/orders?status=ACTIVE&page=0&size=10' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "47. Delivery Partner Past Orders",
+          "id": "170446a0-4456-4b8b-b29f-af14df90ba60",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{DELIVERY_PRESON_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/delivery-partners/orders?status=past&page=0&size=10",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "delivery-partners",
+                "orders"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "past"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/delivery-partners/orders?status=ACTIVE&page=0&size=10' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "48. Delivery Partner Stats",
+          "id": "d42f0d30-0890-46a8-bf1e-bf8446b19191",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{DELIVERY_PRESON_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/delivery-partners/stats",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "delivery-partners",
+                "stats"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/delivery-partners/stats' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "Download Order Invoice",
+          "id": "152f74fb-93e9-407c-a011-efcc9dbb6b2a",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{CUSTOMER_AUTH_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/orders/invoice/{{ORDER_UUID}}/download",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "orders",
+                "invoice",
+                "{{ORDER_UUID}}",
+                "download"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/orders/invoice/DB287B3F54E3/download' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        },
+        {
+          "name": "New Request",
+          "id": "d5a82f6f-49e0-4e18-b170-7c2d26eaeb9a",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        }
+      ],
+      "id": "47a1f297-6e45-4ab5-aef7-58c132f674ab"
+    }
+  ]
+}

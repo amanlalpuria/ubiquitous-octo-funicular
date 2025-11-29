@@ -1,0 +1,271 @@
+{
+  "info": {
+    "_postman_id": "9926a7c6-c356-4320-8c07-b29c2afa1b48",
+    "name": "Coupon voucher local test",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "8268501",
+    "_collection_link": "https://evolotek.postman.co/workspace/My-Workspace~5dd4aff7-3537-4b77-85e7-55c11920c4a0/collection/45689580-9926a7c6-c356-4320-8c07-b29c2afa1b48?action=share&source=collection_link&creator=8268501"
+  },
+  "item": [
+    {
+      "name": "New Request",
+      "id": "8b5fc969-def8-4a6a-97e4-82dbe85c2c55",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:8083/auth/otp/send?identifier=hardik.bandil%40evolotek.ai&roleName=CUSTOMER",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "8083",
+          "path": [
+            "auth",
+            "otp",
+            "send"
+          ],
+          "query": [
+            {
+              "key": "identifier",
+              "value": "hardik.bandil%40evolotek.ai"
+            },
+            {
+              "key": "roleName",
+              "value": "CUSTOMER"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "https://api.sipstr.com/auth/login",
+      "id": "402b0213-0bfe-4f8b-ac70-c71049ff42c3",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "key": "Referer",
+            "value": "https://vendor.sandbox.sipstr.com/"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Not;A=Brand\";v=\"99\", \"Google Chrome\";v=\"139\", \"Chromium\";v=\"139\""
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"identifier\":\"aman.lalpuria@evolotek.ai\",\"password\":\"Asdf@1234\",\"roleName\":\"STORE_OWNER\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.sipstr.com/auth/login",
+          "protocol": "https",
+          "host": [
+            "api",
+            "sipstr",
+            "com"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ]
+        },
+        "description": "Generated from cURL: curl 'https://api.sipstr.com/auth/login' \\\r\n  -H 'sec-ch-ua-platform: \"Windows\"' \\\r\n  -H 'Referer: https://vendor.sandbox.sipstr.com/' \\\r\n  -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36' \\\r\n  -H 'Accept: application/json' \\\r\n  -H 'sec-ch-ua: \"Not;A=Brand\";v=\"99\", \"Google Chrome\";v=\"139\", \"Chromium\";v=\"139\"' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -H 'sec-ch-ua-mobile: ?0' \\\r\n  --data-raw '{\"identifier\":\"aman.lalpuria@evolotek.ai\",\"password\":\"Asdf@1234\",\"roleName\":\"STORE_OWNER\"}'"
+      },
+      "response": []
+    },
+    {
+      "name": "https://www.kaps9.in/api/vt_partner/upload",
+      "id": "9685ab53-0d44-46f6-9d2e-aaeda08d617c",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "multipart/form-data;boundary=volleyMultipartBoundary"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "@-",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://www.kaps9.in/api/vt_partner/upload",
+          "protocol": "https",
+          "host": [
+            "www",
+            "kaps9",
+            "in"
+          ],
+          "path": [
+            "api",
+            "vt_partner",
+            "upload"
+          ]
+        },
+        "description": "Generated from cURL: curl 'https://www.kaps9.in/api/vt_partner/upload' \\\n  -X 'POST' \\\n  -H 'Content-Type: multipart/form-data;boundary=volleyMultipartBoundary' \\\n  --data-binary @- \\\n  --compressed"
+      },
+      "response": []
+    },
+    {
+      "name": "https://www.kaps9.in/api/vt_partner/generate_new_goods_drivers_booking_id_get_nearby_drivers_with_fcm_token",
+      "id": "d39b1a05-e6c3-4b48-9ddf-058118710ed0",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"price_type\":\"1\",\"booking_type_locations\":1,\"radius_km\":5,\"vehicle_id\":5,\"customer_id\":\"92\",\"pickup_lat\":37.4239559,\"pickup_lng\":-122.0856973,\"destination_lat\":37.4402519709416,\"destination_lng\":-122.10650961846112,\"distance\":3.419,\"time\":\"6m\",\"total_price\":154,\"base_price\":150,\"gst_amount\":0,\"igst_amount\":0,\"goods_type_id\":1,\"city_id\":\"14\",\"sender_name\":\"Aman\",\"sender_number\":\"+917030688664\",\"receiver_name\":\"Aman\",\"receiver_number\":\"+917030688664\",\"pickup_address\":\"1601 Amphitheatre Pkwy, Mountain View, CA 94043, USA\",\"drop_address\":\"Adobe Creek Loop Trail, Palo Alto, CA 94303, USA Palo Alto California United States 94303\",\"server_access_token\":\"ya29.c.c0ASRK0GZOjLl6o0TT_obqireWO-Xp_9fdofUd542WB7lMVoGVc8aBhvd47GE96I4KvEJsZcNKlfRSWW-deCFC1i0W6VUIgbxyQiEt8yey1Fi-qR2vm3EJ3lCdnA_eVbSzRTOI_DK4O9QK2iV5KOwAJc3_dOgvZQ2DQMsz4dnhIcEy-fq4q5Bj5HpINwIn-76coxiRaRm9Gea65RT2hMyPR0in0X4iIzoc2N2LuJ4C8ZWryMEIkloUTGDGVRasc52b5Bju-NwuquSozGxfplM_3I72fL7R3VinWmOBDBQT9FDGv9oDZM-8YW0YB0YyQGU7mI_L56zNOqFhV7WgtOaTM9rT4EW04Vby68GEQCsV3q5mkZLlv6RhxB0BawL387ApUjfIZpbWBaeip6yiqnF5ceB-cI7oZSSh32kI7uyx_qFUpZxtkuxsk37hIq_d-cI0dthtcom3okxcMsdzqlcf6w1jZU8QfdRdro1Ia97zsnkcWR4lm6XF0tSo7u6qpO_faQaa9b_ZFR-5yvtevlVcO6y4yXfO5Sx8IxWbkOkaR4Mnfynpya_SjUwXomYznbj6kRz3kbBaby8RzZw7_ooyov7bZiu5p9wlFbautxQlzlpkmbjzcdh604-_qfZdSFw31yrYJq5S_Bm8csOzj6Q7izxUoy9to8XXRw6Q5XVMIO3xU_9hz4sYhjhlUIssR5iuQ2cSa5a3gkvmZ1SIUr3RvhVjb1eeUk0OUr3U0t8eymp6nvv69cMvqyayMzwVq0osgRzr3vV9bbgmIdr6Jn7t-xySQrO-fdriRhB_fpj08tf_vsJraMlflywrdJy790jhO7fniVmv64x2U-m4I90SV9YXBRvF5ao9ZI_eo0k-okjX15Y3brJzZniy7Y58rnwlRydXORcI5-iRgsnaS4YtBy9qiaQnlSyUXlazX-o35pgWlfwzzXgxjv5p0fRo5bZZkQ7mbnwqljVtiqhz2hq5cy8Z4onjR2kR6-xfcpto5Vsoy3kI1Q6n_hR\",\"coupon_applied\":\"No\",\"coupon_id\":-1,\"coupon_amount\":0,\"before_coupon_amount\":153.86,\"hike_price\":0.13999999999998636,\"wallet_amount_used\":0,\"payment_method\":\"COD\",\"coin_to_be_given\":1,\"is_scheduled\":false,\"body_type\":\"Any\",\"drop_locations\":[{\"lat\":37.4402519709416,\"lng\":-122.10650961846112,\"address\":\"Adobe Creek Loop Trail, Palo Alto, CA 94303, USA Palo Alto California United States 94303\"}],\"drop_contacts\":[{\"name\":\"Aman\",\"mobile\":\"+917030688664\"}],\"multiple_drops\":0,\"auth\":\"dWYnK5SJS7-z9_IBi6M9U-:APA91bEbqEmR7GG_sEH2qPH74k2oBzlYxol-sh6K7Cq68ZAhPbGo6hGyyiDQf3UkSmp1-aRMmkfzba5WSxIgoFldn3kIgRAHUrjGguq1iSZoFdi6ndOmtnw\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://www.kaps9.in/api/vt_partner/generate_new_goods_drivers_booking_id_get_nearby_drivers_with_fcm_token",
+          "protocol": "https",
+          "host": [
+            "www",
+            "kaps9",
+            "in"
+          ],
+          "path": [
+            "api",
+            "vt_partner",
+            "generate_new_goods_drivers_booking_id_get_nearby_drivers_with_fcm_token"
+          ]
+        },
+        "description": "Generated from cURL: curl 'https://www.kaps9.in/api/vt_partner/generate_new_goods_drivers_booking_id_get_nearby_drivers_with_fcm_token' \\\r  -X 'POST' \\\r  -H 'Content-Type: application/json' \\\r  --data-raw '{\"price_type\":\"1\",\"booking_type_locations\":1,\"radius_km\":5,\"vehicle_id\":5,\"customer_id\":\"92\",\"pickup_lat\":37.4239559,\"pickup_lng\":-122.0856973,\"destination_lat\":37.4402519709416,\"destination_lng\":-122.10650961846112,\"distance\":3.419,\"time\":\"6m\",\"total_price\":154,\"base_price\":150,\"gst_amount\":0,\"igst_amount\":0,\"goods_type_id\":1,\"city_id\":\"14\",\"sender_name\":\"Aman\",\"sender_number\":\"+917030688664\",\"receiver_name\":\"Aman\",\"receiver_number\":\"+917030688664\",\"pickup_address\":\"1601 Amphitheatre Pkwy, Mountain View, CA 94043, USA\",\"drop_address\":\"Adobe Creek Loop Trail, Palo Alto, CA 94303, USA Palo Alto California United States 94303\",\"server_access_token\":\"ya29.c.c0ASRK0GZOjLl6o0TT_obqireWO-Xp_9fdofUd542WB7lMVoGVc8aBhvd47GE96I4KvEJsZcNKlfRSWW-deCFC1i0W6VUIgbxyQiEt8yey1Fi-qR2vm3EJ3lCdnA_eVbSzRTOI_DK4O9QK2iV5KOwAJc3_dOgvZQ2DQMsz4dnhIcEy-fq4q5Bj5HpINwIn-76coxiRaRm9Gea65RT2hMyPR0in0X4iIzoc2N2LuJ4C8ZWryMEIkloUTGDGVRasc52b5Bju-NwuquSozGxfplM_3I72fL7R3VinWmOBDBQT9FDGv9oDZM-8YW0YB0YyQGU7mI_L56zNOqFhV7WgtOaTM9rT4EW04Vby68GEQCsV3q5mkZLlv6RhxB0BawL387ApUjfIZpbWBaeip6yiqnF5ceB-cI7oZSSh32kI7uyx_qFUpZxtkuxsk37hIq_d-cI0dthtcom3okxcMsdzqlcf6w1jZU8QfdRdro1Ia97zsnkcWR4lm6XF0tSo7u6qpO_faQaa9b_ZFR-5yvtevlVcO6y4yXfO5Sx8IxWbkOkaR4Mnfynpya_SjUwXomYznbj6kRz3kbBaby8RzZw7_ooyov7bZiu5p9wlFbautxQlzlpkmbjzcdh604-_qfZdSFw31yrYJq5S_Bm8csOzj6Q7izxUoy9to8XXRw6Q5XVMIO3xU_9hz4sYhjhlUIssR5iuQ2cSa5a3gkvmZ1SIUr3RvhVjb1eeUk0OUr3U0t8eymp6nvv69cMvqyayMzwVq0osgRzr3vV9bbgmIdr6Jn7t-xySQrO-fdriRhB_fpj08tf_vsJraMlflywrdJy790jhO7fniVmv64x2U-m4I90SV9YXBRvF5ao9ZI_eo0k-okjX15Y3brJzZniy7Y58rnwlRydXORcI5-iRgsnaS4YtBy9qiaQnlSyUXlazX-o35pgWlfwzzXgxjv5p0fRo5bZZkQ7mbnwqljVtiqhz2hq5cy8Z4onjR2kR6-xfcpto5Vsoy3kI1Q6n_hR\",\"coupon_applied\":\"No\",\"coupon_id\":-1,\"coupon_amount\":0,\"before_coupon_amount\":153.86,\"hike_price\":0.13999999999998636,\"wallet_amount_used\":0,\"payment_method\":\"COD\",\"coin_to_be_given\":1,\"is_scheduled\":false,\"body_type\":\"Any\",\"drop_locations\":[{\"lat\":37.4402519709416,\"lng\":-122.10650961846112,\"address\":\"Adobe Creek Loop Trail, Palo Alto, CA 94303, USA Palo Alto California United States 94303\"}],\"drop_contacts\":[{\"name\":\"Aman\",\"mobile\":\"+917030688664\"}],\"multiple_drops\":0,\"auth\":\"dWYnK5SJS7-z9_IBi6M9U-:APA91bEbqEmR7GG_sEH2qPH74k2oBzlYxol-sh6K7Cq68ZAhPbGo6hGyyiDQf3UkSmp1-aRMmkfzba5WSxIgoFldn3kIgRAHUrjGguq1iSZoFdi6ndOmtnw\"}' \\\r  --compressed"
+      },
+      "response": []
+    },
+    {
+      "name": "https://www.kaps9.in/api/vt_partner/generate_new_goods_drivers_booking_id_get_nearby_drivers_with_fcm_token/",
+      "id": "a42cd1d1-1a16-45c9-983f-bf145b73fe91",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"price_type\":\"1\",\"booking_type_locations\":1,\"radius_km\":5,\"vehicle_id\":5,\"customer_id\":\"92\",\"pickup_lat\":37.4239559,\"pickup_lng\":-122.0856973,\"destination_lat\":37.4402519709416,\"destination_lng\":-122.10650961846112,\"distance\":3.419,\"time\":\"6m\",\"total_price\":154,\"base_price\":150,\"gst_amount\":0,\"igst_amount\":0,\"goods_type_id\":1,\"city_id\":\"14\",\"sender_name\":\"Aman\",\"sender_number\":\"+917030688664\",\"receiver_name\":\"Aman\",\"receiver_number\":\"+917030688664\",\"pickup_address\":\"1601 Amphitheatre Pkwy, Mountain View, CA 94043, USA\",\"drop_address\":\"Adobe Creek Loop Trail, Palo Alto, CA 94303, USA Palo Alto California United States 94303\",\"server_access_token\":\"ya29.c...\",\"coupon_applied\":\"No\",\"coupon_id\":-1,\"coupon_amount\":0,\"before_coupon_amount\":153.86,\"hike_price\":0.13999999999998636,\"wallet_amount_used\":0,\"payment_method\":\"COD\",\"coin_to_be_given\":1,\"is_scheduled\":false,\"body_type\":\"Any\",\"drop_locations\":[{\"lat\":37.4402519709416,\"lng\":-122.10650961846112,\"address\":\"Adobe Creek Loop Trail, Palo Alto, CA 94303, USA Palo Alto California United States 94303\"}],\"drop_contacts\":[{\"name\":\"Aman\",\"mobile\":\"+917030688664\"}],\"multiple_drops\":0,\"auth\":\"dWYnK5SJS7-z9_IBi6M9U-:APA91bEbqEmR7GG_sEH2qPH74k2oBzlYxol-sh6K7Cq68ZAhPbGo6hGyyiDQf3UkSmp1-aRMmkfzba5WSxIgoFldn3kIgRAHUrjGguq1iSZoFdi6ndOmtnw\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://www.kaps9.in/api/vt_partner/generate_new_goods_drivers_booking_id_get_nearby_drivers_with_fcm_token/",
+          "protocol": "https",
+          "host": [
+            "www",
+            "kaps9",
+            "in"
+          ],
+          "path": [
+            "api",
+            "vt_partner",
+            "generate_new_goods_drivers_booking_id_get_nearby_drivers_with_fcm_token",
+            ""
+          ]
+        },
+        "description": "Generated from cURL: curl --location 'https://www.kaps9.in/api/vt_partner/generate_new_goods_drivers_booking_id_get_nearby_drivers_with_fcm_token/' \\\r\n--header 'Content-Type: application/json' \\\r\n--data '{\"price_type\":\"1\",\"booking_type_locations\":1,\"radius_km\":5,\"vehicle_id\":5,\"customer_id\":\"92\",\"pickup_lat\":37.4239559,\"pickup_lng\":-122.0856973,\"destination_lat\":37.4402519709416,\"destination_lng\":-122.10650961846112,\"distance\":3.419,\"time\":\"6m\",\"total_price\":154,\"base_price\":150,\"gst_amount\":0,\"igst_amount\":0,\"goods_type_id\":1,\"city_id\":\"14\",\"sender_name\":\"Aman\",\"sender_number\":\"+917030688664\",\"receiver_name\":\"Aman\",\"receiver_number\":\"+917030688664\",\"pickup_address\":\"1601 Amphitheatre Pkwy, Mountain View, CA 94043, USA\",\"drop_address\":\"Adobe Creek Loop Trail, Palo Alto, CA 94303, USA Palo Alto California United States 94303\",\"server_access_token\":\"ya29.c...\",\"coupon_applied\":\"No\",\"coupon_id\":-1,\"coupon_amount\":0,\"before_coupon_amount\":153.86,\"hike_price\":0.13999999999998636,\"wallet_amount_used\":0,\"payment_method\":\"COD\",\"coin_to_be_given\":1,\"is_scheduled\":false,\"body_type\":\"Any\",\"drop_locations\":[{\"lat\":37.4402519709416,\"lng\":-122.10650961846112,\"address\":\"Adobe Creek Loop Trail, Palo Alto, CA 94303, USA Palo Alto California United States 94303\"}],\"drop_contacts\":[{\"name\":\"Aman\",\"mobile\":\"+917030688664\"}],\"multiple_drops\":0,\"auth\":\"dWYnK5SJS7-z9_IBi6M9U-:APA91bEbqEmR7GG_sEH2qPH74k2oBzlYxol-sh6K7Cq68ZAhPbGo6hGyyiDQf3UkSmp1-aRMmkfzba5WSxIgoFldn3kIgRAHUrjGguq1iSZoFdi6ndOmtnw\"}'\r\n"
+      },
+      "response": []
+    },
+    {
+      "name": "Imported from Curl",
+      "id": "08740fc9-c8f0-4338-bf69-c259f0ae1cca",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "[YOUR_KEY_ID]",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "[YOUR_KEY_SECRET]",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.razorpay.com/v1/payments?from=946684800&to=4765046400&count=10",
+          "protocol": "https",
+          "host": [
+            "api",
+            "razorpay",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "payments"
+          ],
+          "query": [
+            {
+              "key": "from",
+              "value": "946684800"
+            },
+            {
+              "key": "to",
+              "value": "4765046400"
+            },
+            {
+              "key": "count",
+              "value": "10"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl -u [YOUR_KEY_ID]:[YOUR_KEY_SECRET] \\\r\n    -X GET https://api.razorpay.com/v1/payments?from=946684800&to=4765046400&count=10"
+      },
+      "response": []
+    }
+  ]
+}

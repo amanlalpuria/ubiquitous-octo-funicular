@@ -1,0 +1,778 @@
+{
+  "info": {
+    "_postman_id": "a004818b-0130-4454-9bcd-9d32baa993bb",
+    "name": "splitwise",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "8268501",
+    "_collection_link": "https://evolotek.postman.co/workspace/My-Workspace~5dd4aff7-3537-4b77-85e7-55c11920c4a0/collection/8268501-a004818b-0130-4454-9bcd-9d32baa993bb?action=share&source=collection_link&creator=8268501"
+  },
+  "item": [
+    {
+      "name": "Expense",
+      "item": [
+        {
+          "name": "Create Expense",
+          "id": "b7853e10-fb7c-491e-9cff-3227d9d2783c",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{splitwise_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"description\": \"Lunch with friends\",\r\n  \"amount\": 500,\r\n  \"paidById\": 2,\r\n  \"groupId\": 1,\r\n  \"splitType\": \"EQUAL\",\r\n  \"participantIds\": [1,2],\r\n  \"splitDetails\": null,\r\n  \"currency\": \"INR\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/expenses",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "expenses"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST http://localhost:8080/api/expenses \\\r\n-H \"Authorization: Bearer $TOKEN\" \\\r\n-H \"Content-Type: application/json\" \\\r\n-d '{\r\n  \"description\": \"Dinner with friends\",\r\n  \"amount\": 1500,\r\n  \"groupId\": 1,\r\n  \"paidByUserId\": 2\r\n}'\r\n"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Expense by Group",
+          "id": "63ce2c3e-34a1-4c78-acf0-3c93a99e5f9e",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{splitwise_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/expenses/group/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "expenses",
+                "group",
+                "1"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET http://localhost:8080/api/expenses/group/1 \\\r\n-H \"Authorization: Bearer $TOKEN\"\r\n"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Expense by User",
+          "id": "64cad339-4781-4189-b5ba-ffb56cf1304a",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{splitwise_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/expenses/user/5",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "expenses",
+                "user",
+                "5"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET http://localhost:8080/api/expenses/user/2 \\\r\n-H \"Authorization: Bearer $TOKEN\"\r\n"
+          },
+          "response": []
+        },
+        {
+          "name": "Get My Expense",
+          "id": "276174ac-e548-4424-90c3-d5c0bd2f6a0f",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{splitwise_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/expenses/me",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "expenses",
+                "me"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET http://localhost:8080/api/expenses/user/2 \\\r\n-H \"Authorization: Bearer $TOKEN\"\r\n"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Expense by ID",
+          "id": "fe0e9f59-9a2e-4871-9fb2-671e6ac1fc96",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{splitwise_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/expenses/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "expenses",
+                "1"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET http://localhost:8080/api/expenses/1 \\\r\n-H \"Authorization: Bearer $TOKEN\"\r\n"
+          },
+          "response": []
+        }
+      ],
+      "id": "a1bbc8c5-c838-4eb7-9a62-f07bfd3b6ccf"
+    },
+    {
+      "name": "Balance",
+      "item": [
+        {
+          "name": "Clear Balance Cache",
+          "id": "63ef35b5-5164-4134-a45f-a5883790e95f",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{splitwise_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/balances/cache/clear",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "balances",
+                "cache",
+                "clear"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST \"http://localhost:8080/api/balances/cache/clear\" \\\r\n-H \"Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6...\"\r\n"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Group Balance",
+          "id": "4e3871d9-ea58-4d19-b0d8-cbb5b03f0383",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{splitwise_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/balances/groups/10/balances",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "balances",
+                "groups",
+                "10",
+                "balances"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET \"http://localhost:8080/api/balances/groups/10/balances\" \\\r\n-H \"Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6...\"\r\n"
+          },
+          "response": []
+        },
+        {
+          "name": "Get User Balance",
+          "id": "bf7b4c36-37c3-4d3d-8584-119e3bc0afb8",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{splitwise_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/balances/5",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "balances",
+                "5"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET \"http://localhost:8080/api/balances/1\" \\\r\n-H \"Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6...\"\r\n"
+          },
+          "response": []
+        },
+        {
+          "name": "Get My Balance",
+          "id": "7a32c4d0-c6d7-4386-b6dc-b67f3d180533",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{splitwise_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/balances/me",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "balances",
+                "me"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET \"http://localhost:8080/api/balances/1\" \\\r\n-H \"Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6...\"\r\n"
+          },
+          "response": []
+        },
+        {
+          "name": "Settlement Suggestions",
+          "id": "044cb980-a435-4a41-85ea-b0901c897265",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{splitwise_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/balances/settlements/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "balances",
+                "settlements",
+                "1"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET \"http://localhost:8080/api/balances/settlements/1\" \\\r\n-H \"Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6...\"\r\n"
+          },
+          "response": []
+        }
+      ],
+      "id": "20f64f69-1b97-4f88-9b27-3602c54b49a2"
+    },
+    {
+      "name": "Group",
+      "item": [
+        {
+          "name": "Get Group By ID",
+          "id": "e321c86b-939c-4236-b9b6-cc86e71aed0c",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{splitwise_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/groups/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "groups",
+                "1"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET http://localhost:8080/api/groups/1 \\\r\n-H \"Authorization: Bearer $TOKEN\""
+          },
+          "response": []
+        },
+        {
+          "name": "Get Group By User",
+          "id": "def14fea-601a-4ab5-b631-1d22caf74b3b",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{splitwise_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/groups/user/5",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "groups",
+                "user",
+                "5"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET http://localhost:8080/api/groups/user/2 \\\r\n-H \"Authorization: Bearer $TOKEN\""
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Groups",
+          "id": "866020f1-0021-4b2f-a891-31cce6cee635",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{splitwise_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/groups",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "groups"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET http://localhost:8080/api/groups \\\r\n-H \"Authorization: Bearer $TOKEN\""
+          },
+          "response": []
+        },
+        {
+          "name": "Add Member to Group",
+          "id": "19dd52d1-3f21-4d61-9387-f796bd0496dc",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{splitwise_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/groups/1/members?userId=1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "groups",
+                "1",
+                "members"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST \"http://localhost:8080/api/groups/1/members?userId=3\" \\\r\n-H \"Authorization: Bearer $TOKEN\""
+          },
+          "response": []
+        },
+        {
+          "name": "Remove member from Group",
+          "id": "2bcc44a5-7afa-4986-aa84-aee506f6cc57",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{splitwise_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/groups/1/members/3",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "groups",
+                "1",
+                "members",
+                "3"
+              ]
+            },
+            "description": "Generated from cURL: curl -X DELETE \"http://localhost:8080/api/groups/1/members/3\" \\\r\n-H \"Authorization: Bearer $TOKEN\""
+          },
+          "response": []
+        },
+        {
+          "name": "Create Group",
+          "id": "96dd9e35-61fa-47fe-b2a6-1d5bff6e3ebc",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{splitwise_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Friends\",\r\n    \"description\": \"Trip expenses\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/groups",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "groups"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST \"http://localhost:8080/api/groups?creatorId=2\" \\\n-H \"Authorization: Bearer $TOKEN\" \\\n-H \"Content-Type: application/json\" \\\n-d '{\"name\":\"Friends\",\"description\":\"Trip expenses\"}'\n"
+          },
+          "response": []
+        }
+      ],
+      "id": "9f239be9-5e70-4df9-9cf2-5dd16d317c5b"
+    },
+    {
+      "name": "User",
+      "item": [
+        {
+          "name": "Create User",
+          "id": "8a04ba1a-bec8-4350-999e-f041594f32e3",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{splitwise_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Aman1 Lalpuria\",\r\n    \"email\": \"aman1.lalpuria@gmail.com\",\r\n    \"password\": \"Aman1234\",\r\n    \"username\": \"aman1lalpuria\",\r\n    \"role\": \"ROLE_USER\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/users",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "users"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST http://localhost:8080/api/users \\\r\n-H \"Authorization: Bearer $TOKEN\" \\\r\n-H \"Content-Type: application/json\" \\\r\n-d '{\"username\":\"john\",\"email\":\"john@example.com\",\"password\":\"secret\"}'"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Users",
+          "id": "fb36183d-c88f-46c1-b614-7ac2d26de98b",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{splitwise_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/users",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "users"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET http://localhost:8080/api/users \\\r\n-H \"Authorization: Bearer $TOKEN\"\r\n"
+          },
+          "response": []
+        },
+        {
+          "name": "Update User",
+          "id": "1052366f-aefa-45d3-8690-65fe908e5371",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{splitwise_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"Aman Lalpuria\",\r\n    \"email\": \"amanlalpuria77@gmail.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/users/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "users",
+                "2"
+              ]
+            },
+            "description": "Generated from cURL: curl -X PUT http://localhost:8080/api/users/2 \\\r\n-H \"Authorization: Bearer $TOKEN\" \\\r\n-H \"Content-Type: application/json\" \\\r\n-d '{\"username\":\"johnny\",\"email\":\"johnny@example.com\"}'"
+          },
+          "response": []
+        }
+      ],
+      "id": "3802c32d-a11d-426f-9c01-2b10f1e3306e"
+    },
+    {
+      "name": "Register User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "dbd70c02-dbf2-4833-92c2-16fe162b732b",
+            "exec": [
+              "let response = pm.response.json();\r",
+              "\r",
+              "if (response.accessToken) {\r",
+              "    let bearerToken = \"Bearer \" + response.accessToken;\r",
+              "    pm.environment.set(\"splitwise_token\", bearerToken);\r",
+              "    console.log(\"Bearer token saved to environment variable: splitwise_token\");\r",
+              "} else {\r",
+              "    console.warn(\"Token not found in response.\");\r",
+              "}\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "id": "682dc2a5-a85e-4682-97d1-af826ce27886",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"username\": \"Manan Sharma\",\r\n    \"email\": \"manan.sharma@gmail.com\",\r\n    \"name\": \"Manan Sharma\",\r\n    \"password\": \"secret123\",\r\n    \"role\": \"ROLE_ADMIN\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/auth/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "register"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST http://localhost:8080/api/v1/auth/register \\\r\n -H \"Content-Type: application/json\" \\\r\n -d '{\"username\":\"alice\",\"email\":\"alice@example.com\",\"name\":\"Alice\",\"password\":\"secret123\"}'\r\n"
+      },
+      "response": []
+    },
+    {
+      "name": "Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "149fea6d-f79b-4e9d-83dc-741ecc82b88c",
+            "exec": [
+              "let response = pm.response.json();\r",
+              "\r",
+              "if (response.accessToken) {\r",
+              "    let bearerToken = \"Bearer \" + response.accessToken;\r",
+              "    pm.environment.set(\"splitwise_token\", bearerToken);\r",
+              "    console.log(\"Bearer token saved to environment variable: splitwise_token\");\r",
+              "} else {\r",
+              "    console.warn(\"Token not found in response.\");\r",
+              "}\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "id": "9ff2db67-77e2-4274-995c-f2b3b9407957",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"username\": \"Manan Sharma\",\r\n    \"password\": \"secret123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "login"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST http://localhost:8080/api/v1/auth/login \\\r\n -H \"Content-Type: application/json\" \\\r\n -d '{\"username\":\"alice\",\"password\":\"secret123\"}'\r\n"
+      },
+      "response": []
+    },
+    {
+      "name": "Get User by ID",
+      "id": "4b9f46f8-5009-4e2e-9fff-4c998ca0b31e",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{splitwise_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/users/2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "users",
+            "2"
+          ]
+        },
+        "description": "Generated from cURL: curl -X GET http://localhost:8080/api/users/2 \\\r\n-H \"Authorization: Bearer $TOKEN\""
+      },
+      "response": []
+    }
+  ]
+}
